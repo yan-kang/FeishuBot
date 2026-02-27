@@ -60,7 +60,7 @@ class PluginManager:
             command_prefix: 指令前缀，默认为 "/"
         """
         self._plugins: Dict[str, Plugin] = {}
-        self._command_map: Dict[str, Plugin] = {}  # 指令 -> 插件映射
+        self._command_map: Dict[str, Plugin] = {}  # 指令 -> 插件映射（支持带/不带前缀）
         self._prefix = command_prefix
         logger.info(f"PluginManager 初始化完成，指令前缀：{self._prefix}")
 
@@ -79,12 +79,20 @@ class PluginManager:
         self._plugins[name] = plugin
         logger.info(f"注册插件：{name} v{plugin.version}")
 
-        # 注册指令映射
+        # 注册指令映射：同时注册带前缀和不带前缀的形式
         for cmd in plugin.commands():
-            # 去除前缀
-            cmd_name = cmd.lstrip(self._prefix).lower()
-            self._command_map[cmd_name] = plugin
-            logger.debug(f"  注册指令：{cmd}")
+            cmd_lower = cmd.lower()
+            # 注册原始指令
+            self._command_map[cmd_lower] = plugin
+            # 如果指令带前缀，同时注册不带前缀的形式
+            if cmd_lower.startswith(self._prefix):
+                cmd_without_prefix = cmd_lower[1:]  # 去除前缀
+                self._command_map[cmd_without_prefix] = plugin
+            # 如果指令不带前缀，同时注册带前缀的形式
+            else:
+                cmd_with_prefix = self._prefix + cmd_lower
+                self._command_map[cmd_with_prefix] = plugin
+            logger.debug(f"  注册指令：{cmd} (映射：{cmd_lower})")
 
     def unregister(self, plugin_name: str) -> bool:
         """
@@ -145,43 +153,31 @@ class PluginManager:
         Returns:
             插件回复或 None（表示未匹配到指令）
         """
-        # 识别指令
-        command, args = self.find_command(text)
-        
-        # 如果带前缀，查找对应的插件处理
-        if command:
-            plugin = self._command_map.get(command)
-            if not plugin:
-                logger.debug(f"未找到指令：{command}")
-                return None
-
-            # 调用插件处理
-            logger.info(f"调用插件处理：{plugin.name}.{command}, args={args}")
-            try:
-                reply = plugin.handle(command, args, context)
-                if reply:
-                    logger.info(f"插件回复：{reply[:50]}...")
-                return reply
-            except Exception as e:
-                logger.error(f"插件处理失败：{plugin.name}.{command}, error={e}", exc_info=True)
-                return f"❌ 指令执行失败：{e}"
-        
-        # 如果不带前缀，遍历所有插件的 handle_direct 方法
         text = text.strip()
         if not text:
             return None
         
-        for plugin in self._plugins.values():
-            if hasattr(plugin, 'handle_direct'):
-                try:
-                    reply = plugin.handle_direct(text, context)
-                    if reply:
-                        logger.info(f"插件直接处理：{plugin.name}, text={text[:50]}...")
-                        return reply
-                except Exception as e:
-                    logger.error(f"插件直接处理失败：{plugin.name}, error={e}", exc_info=True)
+        # 提取指令和参数
+        parts = text.split(None, 1)  # 最多分割一次
+        command = parts[0].lower()
+        args = parts[1].split() if len(parts) > 1 else []
         
-        return None
+        # 查找插件（命令映射已包含带/不带前缀的形式）
+        plugin = self._command_map.get(command)
+        if not plugin:
+            logger.debug(f"未找到指令：{command}")
+            return None
+
+        # 调用插件处理
+        logger.info(f"调用插件处理：{plugin.name}.{command}, args={args}")
+        try:
+            reply = plugin.handle(command, args, context)
+            if reply:
+                logger.info(f"插件回复：{reply[:50]}...")
+            return reply
+        except Exception as e:
+            logger.error(f"插件处理失败：{plugin.name}.{command}, error={e}", exc_info=True)
+            return f"❌ 指令执行失败：{e}"
 
     def list_plugins(self) -> List[Dict[str, str]]:
         """列出所有已注册的插件"""
