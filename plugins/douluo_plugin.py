@@ -108,13 +108,15 @@ class DouluoPlugin(Plugin):
                 return "❌ 无法获取玩家 ID"
 
             # 构建完整消息
-            full_message = " ".join(args) if args else ""
-
-            # 如果是根指令，显示帮助
+            # 如果是带前缀的单条指令（如 /背包），command 就是指令名
+            # 如果是 /斗罗 背包 格式，command 是"斗罗"，args 是 ["背包"]
             if command in ["斗罗", "dl"]:
+                full_message = " ".join(args) if args else ""
                 if not full_message:
                     return self._get_help_message()
-                # 否则继续处理后面的命令
+            else:
+                # 直接执行命令（如 /背包、/签到 等）
+                full_message = command + (" " + " ".join(args) if args else "")
 
             # 执行命令
             result = self._command_adapter.Execute(full_message, sender_id)
