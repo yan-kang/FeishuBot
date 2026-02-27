@@ -217,6 +217,13 @@ class SpiritTowerSystem:
         # 消耗令牌
         self.ConsumeTowerToken()
         
+        # 记录挑战前的魂技倍率
+        skill_damage_before = 0.0
+        ring_index = target_ring_index
+        if ring_index < len(self.mPlayer.mSoulSkills):
+            skill = self.mPlayer.mSoulSkills[ring_index]
+            skill_damage_before = skill.mDamageMultiplier
+        
         # 开始挑战
         current_floor = 1
         highest_floor = 0
@@ -257,7 +264,7 @@ class SpiritTowerSystem:
                 target_ring.mYearLimit += year_increase
                 total_year_increase += year_increase
                 
-                # 更新魂技伤害倍率和魂力消耗
+                # 更新魂环的魂技伤害倍率和魂力消耗
                 self.UpdateRingSkills(target_ring)
                 
                 challenge_log.append({
@@ -279,13 +286,11 @@ class SpiritTowerSystem:
                 })
                 break
         
-        # 记录魂技倍率变化（如果有魂技）
-        skill_damage_before = 0.0
+        # 记录挑战后的魂技倍率
         skill_damage_after = 0.0
-        ring_index = self.mPlayer.mSoulRings.index(target_ring)
         if ring_index < len(self.mPlayer.mSoulSkills):
             skill = self.mPlayer.mSoulSkills[ring_index]
-            skill_damage_before = skill.mDamageMultiplier
+            skill_damage_after = skill.mDamageMultiplier
         
         return {
             "success": True,
@@ -296,7 +301,7 @@ class SpiritTowerSystem:
             "highest_floor": highest_floor,
             "challenge_log": challenge_log,
             "skill_damage_before": skill_damage_before,
-            "skill_damage_after": target_ring.mDamageMultiplier
+            "skill_damage_after": skill_damage_after
         }
     
     def UpdateRingSkills(self, ring: SoulRing) -> None:
