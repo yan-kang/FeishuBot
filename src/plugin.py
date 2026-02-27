@@ -186,3 +186,82 @@ class PluginManager:
             cmds = ", ".join(plugin.commands())
             lines.append(f"  {cmds} - {plugin.description}")
         return "\n".join(lines)
+
+    def reload_plugin(self, plugin_name: str) -> bool:
+        """
+        重新加载指定插件
+        
+        Args:
+            plugin_name: 插件名称
+            
+        Returns:
+            是否成功重载
+        """
+        if plugin_name not in self._plugins:
+            logger.warning(f"插件不存在：{plugin_name}")
+            return False
+        
+        old_plugin = self._plugins[plugin_name]
+        
+        # 获取插件的模块信息
+        plugin_module = None
+        for name, p in self._plugins.items():
+            if p == old_plugin:
+                plugin_module = type(p).__module__
+                break
+        
+        if not plugin_module:
+            logger.error(f"无法获取插件模块信息：{plugin_name}")
+            return False
+        
+        try:
+            import importlib
+            import sys
+            
+            # 清除相关模块缓存（包括子模块）
+            # 例如：清除 plugins.douluo_plugin 和 plugins.douluo.*
+            modules_to_clear = [k for k in sys.modules.keys() if k.startswith(plugin_module.rsplit('.', 1)[0])]
+            for mod_name in modules_to_clear:
+                if mod_name in sys.modules:
+                    del sys.modules[mod_name]
+            
+            logger.info(f"清除模块缓存：{modules_to_clear}")
+            
+            # 卸载旧插件
+            self.unregister(plugin_name)
+            
+            # 重新导入模块
+            module = importlib.import_module(plugin_module)
+            
+            # 获取新插件实例
+            new_plugin = getattr(module, "plugin", None)
+            if not new_plugin:
+                logger.error(f"插件模块未导出 plugin 实例：{plugin_module}")
+                return False
+            
+            # 注册新插件
+            self.register(new_plugin)
+            
+            logger.info(f"插件重载成功：{plugin_name}")
+            return True
+            
+        except Exception as e:
+            logger.error(f"插件重载失败：{plugin_name}, error={e}", exc_info=True)
+            # 尝试恢复旧插件
+            try:
+                self.register(old_plugin)
+            except:
+                pass
+            return False
+
+    def list_plugins_info(self) -> List[Dict[str, str]]:
+        """列出所有插件详细信息"""
+        return [
+            {
+                "name": p.name,
+                "version": p.version,
+                "description": p.description,
+                "module": type(p).__module__
+            }
+            for p in self._plugins.values()
+        ]
