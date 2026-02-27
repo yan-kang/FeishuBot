@@ -122,6 +122,11 @@ class CommandAdapter:
                 else:
                     params["level"] = "初级"
             
+            elif command == "创建角色":
+                # 提取名称（支持"创建角色 唐三"格式）
+                if remaining:
+                    params["name"] = remaining.strip()
+            
             elif command == "传灵塔":
                 # 提取魂环编号和最大层数（支持"传灵塔 1 20"格式）
                 numbers = re.findall(r"(\d+)", remaining)
@@ -232,23 +237,71 @@ class CommandAdapter:
     def _HandleCreateRole(self, userId: str, params: Dict[str, Any]) -> CommandResult:
         """处理创建角色"""
         player = self.mPlayerManager.GetPlayer(userId)
+        
+        # 如果已有角色，直接返回提示
         if player:
             return CommandResult(
-                mSuccess=True,
+                mSuccess=False,
                 mCommand="创建角色",
-                mMessage=f"您已经是斗罗大陆的魂师了！\n发送\"状态\"查看您的角色信息。"
+                mMessage=f"【提示】\n━━━\n您已经创建过角色了！\n角色名称：{player.mName}\n发送\"状态\"查看角色信息。\n━━━"
             )
+        
+        # 尝试从参数中获取名称（支持"创建角色 唐三"格式）
+        name = params.get("name", "").strip() if params else ""
+        
+        # 如果没有名称参数，提示用户输入
+        if not name:
+            return CommandResult(
+                mSuccess=False,
+                mCommand="创建角色",
+                mMessage="【创建角色】\n" +
+                        "━━━\n" +
+                        "欢迎来到斗罗大陆世界！\n" +
+                        "请发送：创建角色 唐三\n" +
+                        "（唐三替换为您想要的角色名称）\n" +
+                        "━━━"
+            )
+        
+        # 直接创建角色
+        from douluo.core.martial_soul import MartialSoul
+        from douluo.utils.random_helper import RandomHelper
+        from douluo.core.data_types import MartialSoulType, MartialSoulQuality
+        
+        newPlayer = self.mPlayerManager.RegisterPlayer(userId, playerName=name)
+        
+        soulTypes = list(MartialSoulType)
+        soulType = RandomHelper.RandomChoice(soulTypes)
+        
+        qualityWeights = [50, 25, 15, 7, 2, 1]
+        qualities = list(MartialSoulQuality)
+        soulQuality = RandomHelper.RandomChoice([q for q, w in zip(qualities, qualityWeights) for _ in range(w)])
+        
+        soulNames = {
+            MartialSoulType.WEAPON: ["昊天锤", "七杀剑", "破魂枪", "蓝银草"],
+            MartialSoulType.BEAST: ["邪眸白虎", "邪火凤凰", "柔骨兔", "泰坦巨猿"],
+            MartialSoulType.PLANT: ["蓝银皇", "相思断肠红", "九品紫芝"],
+            MartialSoulType.BODY: ["本体武魂：眼睛", "本体武魂：心脏"]
+        }
+        soulName = RandomHelper.RandomChoice(soulNames.get(soulType, ["未知武魂"]))
+        
+        newPlayer.mMartialSoul = MartialSoul(
+            mName=soulName,
+            mType=soulType,
+            mQuality=soulQuality
+        )
+        
+        self.mPlayerManager.SavePlayer(userId)
         
         return CommandResult(
             mSuccess=True,
             mCommand="创建角色",
-            mMessage="【创建角色】\n" +
+            mMessage=f"【角色创建成功】\n" +
                     "━━━\n" +
-                    "欢迎来到斗罗大陆世界！\n" +
-                    "请发送您的角色名称，如：\n" +
-                    "名称唐三\n" +
-                    "或点击下方按钮创建角色\n" +
-                    "━━━"
+                    f"🧑 角色名称：{name}\n" +
+                    f"⚔️ 武魂：{soulName}（{soulType.value}，{soulQuality.value}品质）\n" +
+                    f"📊 等级：1 魂士\n" +
+                    "━━━\n" +
+                    "发送\"帮助\"查看所有命令，开始您的斗罗大陆之旅！"
         )
 
     def _HandleSetName(self, userId: str, params: Dict[str, Any]) -> CommandResult:
