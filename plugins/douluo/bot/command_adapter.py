@@ -53,7 +53,7 @@ class CommandAdapter:
             "吸收魂环": ["吸收魂环", "吸收", "融合魂环"],
         }
         
-        self.mCreateNamePattern = re.compile(r"^名称 [：:]\s*(.+)$")
+        self.mCreateNamePattern = re.compile(r"^名称 [：:]?\s*(.+)$")
 
     def Parse(self, message: str) -> Tuple[str, Optional[Dict[str, Any]]]:
         """解析消息为游戏命令
