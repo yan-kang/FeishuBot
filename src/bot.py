@@ -40,11 +40,11 @@ class FeishuBot:
         logger.info("配置验证通过")
 
         # 创建飞书客户端（用于发送消息）
-        self.client = feishu.Client(
-            app_id=Config.APP_ID,
-            app_secret=Config.APP_SECRET,
-            log_level=feishu.LogLevel.INFO
-        )
+        self.client = feishu.Client.builder() \
+            .app_id(Config.APP_ID) \
+            .app_secret(Config.APP_SECRET) \
+            .log_level(feishu.LogLevel.INFO) \
+            .build()
         logger.info("飞书客户端创建成功")
 
         # 创建事件处理器
@@ -57,6 +57,7 @@ class FeishuBot:
             app_secret=Config.APP_SECRET,
             log_level=feishu.LogLevel.INFO,
             event_handler=event_handler,
+            domain=feishu.FEISHU_DOMAIN,
             auto_reconnect=True
         )
         logger.info("WebSocket 客户端创建成功")
