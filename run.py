@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """FeishuBot 启动脚本"""
 
-import asyncio
 import sys
 import os
 
@@ -12,4 +11,4 @@ sys.path.insert(0, project_root)
 from src.bot import main
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    main()

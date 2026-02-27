@@ -19,10 +19,13 @@ class MessageHandler:
         Args:
             message_info: 消息信息字典
         """
-        logger.debug(f"处理消息：{message_info}")
+        logger.info(f"=== 开始处理消息 ===")
+        logger.info(f"消息信息：{message_info}")
 
         # 解析消息内容
         content = self._parse_content(message_info)
+        logger.info(f"解析后的内容：{content}")
+        
         if not content:
             logger.warning("消息内容为空")
             return
@@ -32,9 +35,12 @@ class MessageHandler:
 
         # 生成回复
         reply = await self._generate_reply(content, message_info)
+        logger.info(f"生成的回复：{reply}")
+        
         if reply:
             # 发送回复
             chat_id = message_info.get("chat_id")
+            logger.info(f"准备发送到 chat_id: {chat_id}")
             if chat_id:
                 await self.bot.send_text_message(chat_id, reply)
                 logger.info(f"已回复消息：{reply}")
@@ -54,7 +60,9 @@ class MessageHandler:
             content = json.loads(content_str)
 
             if message_type == "text":
-                return content.get("text", "")
+                text = content.get("text", "")
+                logger.info(f"解析到文本消息：{text}")
+                return text
             elif message_type == "post":
                 # 富文本消息，提取文本内容
                 return self._parse_post_content(content)
