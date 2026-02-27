@@ -6,7 +6,9 @@ from douluo.core.task import Task, TaskType, TaskStatus
 class TaskManager:
     """任务管理器类"""
     
-    def __init__(self, data_file: str = "data/tasks.json"):
+    def __init__(self, data_file: str = None):
+        if data_file is None:
+            data_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tasks.json")
         """初始化任务管理器
         
         Args:

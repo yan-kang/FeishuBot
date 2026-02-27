@@ -20,6 +20,9 @@ class SoulBeastManager:
     
     def __init__(self):
         if SoulBeastManager._initialized:
+            # 如果已初始化但数据为空，重新加载数据
+            if not self.mSoulBeastsData:
+                self.LoadData()
             return
         
         SoulBeastManager._initialized = True
@@ -29,7 +32,9 @@ class SoulBeastManager:
     
     def LoadData(self) -> None:
         """从配置文件加载魂兽数据"""
-        data = JsonHelper.LoadJsonFile("data/soul_beasts.json")
+        # 使用绝对路径加载数据文件
+        data_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "soul_beasts.json")
+        data = JsonHelper.LoadJsonFile(data_file)
         if data:
             self.mSoulBeastsData = data.get("soul_beasts", {})
             self.mColorBonus = data.get("color_bonus", {})

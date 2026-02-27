@@ -20,9 +20,9 @@ class MartialSoulManager:
     def __init__(self):
         """初始化武魂数据管理器"""
         self.mSoulData = {}
+        # 数据文件在当前文件的同一目录下（douluo/data/martial_souls.json）
         self.mFilePath = os.path.join(
-            os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
-            "data",
+            os.path.dirname(os.path.abspath(__file__)),
             "martial_souls.json"
         )
         self.LoadData()
