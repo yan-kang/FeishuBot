@@ -4,8 +4,9 @@ import sys
 import os
 from typing import Optional, Dict, Any, List
 
-# 添加 douluo 项目到路径
-DOULUO_PATH = os.path.expanduser("~/Code/douluo")
+# 获取插件目录路径
+PLUGIN_DIR = os.path.dirname(os.path.abspath(__file__))
+DOULUO_DIR = os.path.join(PLUGIN_DIR, "douluo")
 
 from src.plugin import Plugin
 
@@ -28,51 +29,19 @@ class DouluoPlugin(Plugin):
             
             # 清除可能冲突的 src 模块
             for mod_name in list(sys.modules.keys()):
-                if mod_name == 'src' or mod_name.startswith('src.'):
-                    del sys.modules[mod_name]
+                if mod_name == 'src' or mod_name.startswith('douluo.'):
+                    if mod_name in sys.modules:
+                        del sys.modules[mod_name]
             
-            # 切换到 douluo 项目目录并添加路径
-            os.chdir(DOULUO_PATH)
-            sys.path.insert(0, DOULUO_PATH)
+            # 添加 douluo 目录到路径
+            sys.path.insert(0, DOULUO_DIR)
+            os.chdir(DOULUO_DIR)
             
-            # 直接导入模块
-            import importlib.util
-            
-            # 加载 config
-            config_spec = importlib.util.spec_from_file_location(
-                "douluo_config", 
-                os.path.join(DOULUO_PATH, "src/config/__init__.py")
-            )
-            config_module = importlib.util.module_from_spec(config_spec)
-            config_spec.loader.exec_module(config_module)
-            Config = config_module.Config
-            
-            # 加载 command_adapter
-            adapter_spec = importlib.util.spec_from_file_location(
-                "douluo_adapter",
-                os.path.join(DOULUO_PATH, "src/bot/command_adapter.py")
-            )
-            adapter_module = importlib.util.module_from_spec(adapter_spec)
-            adapter_spec.loader.exec_module(adapter_module)
-            CommandAdapter = adapter_module.CommandAdapter
-            
-            # 加载 player_manager
-            player_spec = importlib.util.spec_from_file_location(
-                "douluo_player",
-                os.path.join(DOULUO_PATH, "src/bot/player_manager.py")
-            )
-            player_module = importlib.util.module_from_spec(player_spec)
-            player_spec.loader.exec_module(player_module)
-            PlayerManager = player_module.PlayerManager
-            
-            # 加载 message_builder
-            message_spec = importlib.util.spec_from_file_location(
-                "douluo_message",
-                os.path.join(DOULUO_PATH, "src/bot/message_builder.py")
-            )
-            message_module = importlib.util.module_from_spec(message_spec)
-            message_spec.loader.exec_module(message_module)
-            MessageBuilder = message_module.MessageBuilder
+            # 导入游戏核心模块（从 plugins/douluo 目录）
+            from douluo.config import Config
+            from douluo.bot.command_adapter import CommandAdapter
+            from douluo.bot.player_manager import PlayerManager
+            from douluo.bot.message_builder import MessageBuilder
 
             # 初始化配置
             Config.Initialize()
