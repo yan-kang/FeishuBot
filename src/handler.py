@@ -37,15 +37,6 @@ class MessageHandler:
             logger.info("尝试插件处理...")
             reply = plugin_manager.handle_message(content, message_info)
             
-            # 如果插件未处理且消息不带前缀，尝试让 douluo 插件直接处理
-            if not reply and not content.startswith("/"):
-                logger.info("尝试 douluo 直接处理...")
-                douluo_plugin = plugin_manager._plugins.get("douluo")
-                if douluo_plugin and hasattr(douluo_plugin, 'handle_direct'):
-                    reply = douluo_plugin.handle_direct(content, message_info)
-                    if reply:
-                        logger.info(f"douluo 直接处理回复")
-            
             if reply:
                 logger.info(f"插件已处理回复")
 
