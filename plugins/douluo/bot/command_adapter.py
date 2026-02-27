@@ -1442,7 +1442,15 @@ class CommandAdapter:
             message += f"🔮 魂环：{result.get('ring_name')}\n"
             message += f"📈 最高层数：{result.get('highest_floor')}层\n"
             message += f"📊 年限提升：{result.get('old_year')} → {result.get('new_year')}\n"
-            message += f"✨ 总提升：+{result.get('total_increase')}年\n\n"
+            message += f"✨ 总提升：+{result.get('total_increase')}年\n"
+            
+            # 显示魂技伤害倍率变化
+            skill_before = result.get('skill_damage_before', 0)
+            skill_after = result.get('skill_damage_after', 0)
+            if skill_before > 0 and skill_after > 0:
+                message += f"⚔️ 魂技提升：{skill_before:.1f}x → {skill_after:.1f}x\n"
+            
+            message += "\n"
             
             # 显示挑战日志（最多 5 条）
             log = result.get("challenge_log", [])

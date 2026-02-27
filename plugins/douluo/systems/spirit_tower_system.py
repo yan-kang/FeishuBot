@@ -279,6 +279,14 @@ class SpiritTowerSystem:
                 })
                 break
         
+        # 记录魂技倍率变化（如果有魂技）
+        skill_damage_before = 0.0
+        skill_damage_after = 0.0
+        ring_index = self.mPlayer.mSoulRings.index(target_ring)
+        if ring_index < len(self.mPlayer.mSoulSkills):
+            skill = self.mPlayer.mSoulSkills[ring_index]
+            skill_damage_before = skill.mDamageMultiplier
+        
         return {
             "success": True,
             "ring_name": target_ring.mName,
@@ -286,7 +294,9 @@ class SpiritTowerSystem:
             "new_year": target_ring.mYearLimit,
             "total_increase": total_year_increase,
             "highest_floor": highest_floor,
-            "challenge_log": challenge_log
+            "challenge_log": challenge_log,
+            "skill_damage_before": skill_damage_before,
+            "skill_damage_after": target_ring.mDamageMultiplier
         }
     
     def UpdateRingSkills(self, ring: SoulRing) -> None:
