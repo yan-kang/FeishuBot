@@ -3,9 +3,12 @@
 import asyncio
 import json
 import logging
+import threading
 from typing import Optional, Dict, Any
 
 import lark_oapi as feishu
+from lark_oapi.event.dispatcher_handler import EventDispatcherHandler
+from lark_oapi.api.im.v1.model.p2_im_message_receive_v1 import P2ImMessageReceiveV1
 
 from .config import Config
 from .handler import MessageHandler
@@ -24,8 +27,9 @@ class FeishuBot:
     def __init__(self):
         self.handler = MessageHandler(self)
         self.client: Optional[feishu.Client] = None
-        self.ws_client: Optional[feishu.WSClient] = None
+        self.ws_client: Optional[feishu.ws.Client] = None
         self._running = False
+        self._loop: Optional[asyncio.AbstractEventLoop] = None
 
     async def start(self):
         """启动机器人"""
@@ -35,39 +39,51 @@ class FeishuBot:
         Config.validate()
         logger.info("配置验证通过")
 
-        # 创建飞书客户端
+        # 创建飞书客户端（用于发送消息）
         self.client = feishu.Client(
             app_id=Config.APP_ID,
             app_secret=Config.APP_SECRET,
-            log_level=Config.LOG_LEVEL.lower()
+            log_level=feishu.LogLevel.INFO
         )
         logger.info("飞书客户端创建成功")
 
+        # 创建事件处理器
+        event_handler = self._create_event_handler()
+        logger.info("事件处理器创建成功")
+
         # 创建 WebSocket 客户端
-        self.ws_client = feishu.WSClient(
+        self.ws_client = feishu.ws.Client(
             app_id=Config.APP_ID,
             app_secret=Config.APP_SECRET,
-            log_level=feishu.LoggerLevel.INFO
+            log_level=feishu.LogLevel.INFO,
+            event_handler=event_handler,
+            auto_reconnect=True
         )
         logger.info("WebSocket 客户端创建成功")
 
-        # 注册事件处理器
-        self._register_event_handlers()
+        # 启动 WebSocket 连接（在后台线程中运行）
+        self._start_websocket_thread()
 
-        # 启动 WebSocket 连接
-        await self._start_websocket()
+        # 保持运行
+        self._running = True
+        while self._running:
+            await asyncio.sleep(1)
 
-    def _register_event_handlers(self):
-        """注册事件处理器"""
-        # 创建事件分发器
-        dispatcher = self.ws_client.event_dispatcher
+    def _create_event_handler(self) -> EventDispatcherHandler:
+        """创建事件处理器"""
+        # 注意：WebSocket 模式不需要 encrypt_key 和 verification_token
+        # 但 SDK 的 builder 需要这些参数，传入空字符串即可
+        builder = EventDispatcherHandler.builder(
+            encrypt_key="",
+            verification_token=""
+        )
 
-        # 注册消息事件处理器
-        dispatcher.on_im_message_receive_v1(self._on_message_received)
+        # 注册消息接收事件
+        builder.register_p2_im_message_receive_v1(self._on_message_received)
 
-        logger.info("事件处理器注册完成")
+        return builder.build()
 
-    async def _on_message_received(self, data: feishu.event.im.MessageReceiveEvent):
+    def _on_message_received(self, data: P2ImMessageReceiveV1):
         """
         处理接收到的消息事件
         
@@ -77,39 +93,50 @@ class FeishuBot:
         logger.debug(f"收到消息事件：{data}")
 
         try:
-            # 提取消息信息
-            event = data.event.message
-            sender = data.event.sender
-
-            message_info = {
-                "message_id": event.message_id,
-                "chat_id": event.chat_id,
-                "chat_type": event.chat_type,
-                "message_type": event.message_type,
-                "content": event.content,
-                "sender_id": sender.sender_id.user_id if sender.sender_id else "",
-                "sender_open_id": sender.sender_id.open_id if sender.sender_id else "",
-            }
-
-            logger.info(f"收到来自 {message_info['sender_open_id']} 的消息")
-
-            # 处理消息
-            await self.handler.handle_message(message_info)
+            # 在事件循环中处理消息
+            if self._loop:
+                future = asyncio.run_coroutine_threadsafe(
+                    self._handle_message_async(data),
+                    self._loop
+                )
+            else:
+                # 同步处理
+                asyncio.run(self._handle_message_async(data))
 
         except Exception as e:
             logger.error(f"处理消息事件失败：{e}")
 
-    async def _start_websocket(self):
-        """启动 WebSocket 连接"""
-        logger.info("开始 WebSocket 连接...")
-        self._running = True
+    async def _handle_message_async(self, data: P2ImMessageReceiveV1):
+        """异步处理消息"""
+        event = data.event
+        message = event.message
+        sender = event.sender
 
-        # WebSocket 客户端会自动重连
-        self.ws_client.start()
+        message_info = {
+            "message_id": message.message_id,
+            "chat_id": message.chat_id,
+            "chat_type": message.chat_type,
+            "message_type": message.message_type,
+            "content": message.content,
+            "sender_id": sender.sender_id.user_id if sender.sender_id else "",
+            "sender_open_id": sender.sender_id.open_id if sender.sender_id else "",
+        }
 
-        # 保持运行
-        while self._running:
-            await asyncio.sleep(1)
+        logger.info(f"收到来自 {message_info['sender_open_id']} 的消息")
+
+        # 处理消息
+        await self.handler.handle_message(message_info)
+
+    def _start_websocket_thread(self):
+        """在后台线程中启动 WebSocket 连接"""
+        def run_ws():
+            self._loop = asyncio.new_event_loop()
+            asyncio.set_event_loop(self._loop)
+            self.ws_client.start()
+
+        thread = threading.Thread(target=run_ws, daemon=True)
+        thread.start()
+        logger.info("WebSocket 线程已启动")
 
     async def send_text_message(self, chat_id: str, content: str):
         """
@@ -156,9 +183,7 @@ class FeishuBot:
         logger.info("FeishuBot 停止中...")
         self._running = False
 
-        if self.ws_client:
-            self.ws_client.close()
-            logger.info("WebSocket 连接已关闭")
+        # WebSocket 客户端会自动关闭
 
 
 async def main():
