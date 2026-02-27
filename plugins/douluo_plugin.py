@@ -75,12 +75,23 @@ class DouluoPlugin(Plugin):
         return "斗罗大陆文字游戏"
 
     def commands(self) -> List[str]:
-        return [
+        # 带前缀的指令
+        prefixed = [
             "/斗罗", "/dl", "/斗罗帮助", "/dlhelp",
             "/签到", "/修炼", "/猎魂", "/背包",
             "/商店", "/任务", "/魂环", "/魂技",
             "/状态", "/排行榜", "/恢复", "/传灵塔"
         ]
+        # 无前缀的指令（直接处理）
+        unprefixed = [
+            "签到", "修炼", "猎魂", "背包",
+            "商店", "任务", "魂环", "魂技",
+            "状态", "排行榜", "恢复", "传灵塔",
+            "创建角色", "注册", "开始游戏", "新游戏", "创角",
+            "帮助", "help", "命令列表", "说明", "菜单",
+            "攻击", "技能", "逃跑", "使用", "吸收魂环", "吸收", "融合魂环"
+        ]
+        return prefixed + unprefixed
 
     def handle(self, command: str, args: List[str], context: Dict[str, Any]) -> Optional[str]:
         """
@@ -128,6 +139,53 @@ class DouluoPlugin(Plugin):
             import traceback
             traceback.print_exc()
             return f"❌ 命令执行失败：{e}"
+
+    def handle_direct(self, text: str, context: Dict[str, Any]) -> Optional[str]:
+        """
+        直接处理消息（无前缀）
+        
+        Args:
+            text: 完整消息文本
+            context: 上下文信息
+            
+        Returns:
+            回复内容或 None（表示不处理）
+        """
+        if not self._initialized:
+            return None
+
+        try:
+            # 获取发送者 ID
+            sender_id = context.get("sender_open_id", "")
+            if not sender_id:
+                return None
+
+            text = text.strip()
+            if not text:
+                return None
+
+            # 检查是否是斗罗相关的指令
+            # 先尝试解析，如果返回"帮助"说明不是斗罗指令
+            command, params = self._command_adapter.Parse(text)
+            
+            # 如果是"帮助"命令且原始消息不包含帮助相关关键字，说明不是斗罗指令
+            if command == "帮助" and text not in ["帮助", "help", "命令列表", "说明", "菜单"]:
+                return None
+            
+            # 执行命令
+            result = self._command_adapter.Execute(text, sender_id)
+
+            # 构建回复
+            reply = self._message_builder.Build(result)
+
+            # 保存玩家数据
+            self._player_manager.SaveAllPlayers()
+
+            return reply
+
+        except Exception as e:
+            print(f"[DouluoPlugin] 直接处理失败：{e}")
+            return None
 
     def _get_help_message(self) -> str:
         """获取帮助信息"""

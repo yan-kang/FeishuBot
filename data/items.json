@@ -1,0 +1,49 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "name": "经验丹",
+      "type": "CONSUMABLE",
+      "desc": "使用后获得100点经验",
+      "price": 100,
+      "effect_value": 100,
+      "count": 1
+    },
+    {
+      "id": 2,
+      "name": "魂力药剂",
+      "type": "CONSUMABLE",
+      "desc": "使用后恢复50点魂力",
+      "price": 50,
+      "effect_value": 50,
+      "count": 1
+    },
+    {
+      "id": 3,
+      "name": "治疗药水",
+      "type": "CONSUMABLE",
+      "desc": "使用后恢复100点生命值",
+      "price": 80,
+      "effect_value": 100,
+      "count": 1
+    },
+    {
+      "id": 4,
+      "name": "魂石",
+      "type": "MATERIAL",
+      "desc": "用于强化魂环",
+      "price": 100,
+      "effect_value": 0,
+      "count": 1
+    },
+    {
+      "id": 5,
+      "name": "魂环碎片",
+      "type": "MATERIAL",
+      "desc": "用于合成魂环",
+      "price": 200,
+      "effect_value": 0,
+      "count": 1
+    }
+  ]
+}
