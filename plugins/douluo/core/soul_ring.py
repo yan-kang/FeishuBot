@@ -58,7 +58,7 @@ class SoulRing:
             year_multiplier = self.mYearLimit / 100000.0 + 40
         else:
             year_multiplier = self.mYearLimit / 1000000.0 + 50
-        print(year_multiplier)
+        
         # 计算总伤害倍率
         self.mDamageMultiplier = color_multiplier.get(self.mColor, 1.0) * year_multiplier * self.mDamageBonus
         

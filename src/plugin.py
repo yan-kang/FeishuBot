@@ -159,11 +159,9 @@ class PluginManager:
             return None
 
         # 调用插件处理
-        logger.info(f"调用插件处理：{plugin.name}.{command}, args={args}")
+        logger.debug(f"调用插件：{plugin.name}.{command}")
         try:
             reply = plugin.handle(command, args, context)
-            if reply:
-                logger.info(f"插件回复：{reply[:50]}...")
             return reply
         except Exception as e:
             logger.error(f"插件处理失败：{plugin.name}.{command}, error={e}", exc_info=True)

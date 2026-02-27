@@ -602,7 +602,7 @@ class CommandAdapter:
             if skills:
                 for skill in skills:
                     avail = "✓" if skill.get("available") else "⏳"
-                    statusText += f"• 发送\"技能{skill.get('index')}\"使用{skill.get('name')}{avail}\n"
+                    statusText += f"• 发送\"技能 {skill.get('index')}\"使用{skill.get('name')}{avail}\n"
             statusText += "• 发送\"逃跑\"逃离战斗\n"
             statusText += "━━━"
             
@@ -635,7 +635,7 @@ class CommandAdapter:
         if skills:
             for skill in skills:
                 avail = "✓" if skill.get("available") else "⏳"
-                statusText += f"• 发送\"技能{skill.get('index')}\"使用{skill.get('name')}{avail}\n"
+                statusText += f"• 发送\"技能 {skill.get('index')}\"使用{skill.get('name')}{avail}\n"
         statusText += "• 发送\"逃跑\"逃离战斗\n"
         statusText += "━━━"
         
@@ -839,7 +839,7 @@ class CommandAdapter:
             if skills:
                 for skill in skills:
                     avail = "✓" if skill.get("available") else "⏳"
-                    statusText += f"• 发送\"技能{skill.get('index')}\"使用{skill.get('name')}{avail}\n"
+                    statusText += f"• 发送\"技能 {skill.get('index')}\"使用{skill.get('name')}{avail}\n"
             statusText += "• 发送\"逃跑\"逃离战斗\n"
             statusText += "━━━"
             

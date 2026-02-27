@@ -14,46 +14,32 @@ class MessageHandler:
 
     def handle_message_sync(self, message_info: Dict[str, Any]):
         """同步方式处理消息"""
-        import logging
-        logger = logging.getLogger(__name__)
-        logger.info(f"=== 开始处理消息 ===")
-        logger.info(f"消息信息：{message_info}")
-
-        # 解析消息内容
+        sender = message_info.get("sender_open_id", "unknown")
         content = self._parse_content(message_info)
-        logger.info(f"解析后的内容：{content}")
+        
+        logger.info(f"[{sender}] {content}")
         
         if not content:
             logger.warning("消息内容为空")
             return
 
-        sender = message_info.get("sender_open_id", "unknown")
-        logger.info(f"收到来自 {sender} 的消息：{content}")
-
         # 先尝试插件处理
         reply = None
         plugin_manager = message_info.get("plugin_manager")
         if plugin_manager:
-            logger.info("尝试插件处理...")
             reply = plugin_manager.handle_message(content, message_info)
-            
-            if reply:
-                logger.info(f"插件已处理回复")
 
         # 如果插件未处理，使用默认回复
         if not reply:
-            logger.info("使用默认回复...")
             reply = self._generate_reply_sync(content, message_info)
         
-        logger.info(f"生成的回复：{reply}")
+        logger.debug(f"回复: {reply}")
         
         if reply:
-            # 发送回复
             chat_id = message_info.get("chat_id")
-            logger.info(f"准备发送到 chat_id: {chat_id}")
             if chat_id:
-                self.bot.send_text_message(chat_id, reply)
-                logger.info(f"已回复消息：{reply}")
+                # self.bot.send_text_message(chat_id, reply)
+                self.bot.send_text_message_by_user(sender, reply)
 
     async def handle_message(self, message_info: Dict[str, Any]):
         """
@@ -62,31 +48,22 @@ class MessageHandler:
         Args:
             message_info: 消息信息字典
         """
-        logger.info(f"=== 开始处理消息 ===")
-        logger.info(f"消息信息：{message_info}")
-
-        # 解析消息内容
+        sender = message_info.get("sender_open_id", "unknown")
         content = self._parse_content(message_info)
-        logger.info(f"解析后的内容：{content}")
+        
+        logger.info(f"[{sender}] {content}")
         
         if not content:
             logger.warning("消息内容为空")
             return
 
-        sender = message_info.get("sender_open_id", "unknown")
-        logger.info(f"收到来自 {sender} 的消息：{content}")
-
-        # 生成回复
         reply = await self._generate_reply(content, message_info)
-        logger.info(f"生成的回复：{reply}")
+        logger.debug(f"回复: {reply}")
         
         if reply:
-            # 发送回复
             chat_id = message_info.get("chat_id")
-            logger.info(f"准备发送到 chat_id: {chat_id}")
             if chat_id:
                 await self.bot.send_text_message(chat_id, reply)
-                logger.info(f"已回复消息：{reply}")
 
     def _parse_content(self, message_info: Dict[str, Any]) -> Optional[str]:
         """
