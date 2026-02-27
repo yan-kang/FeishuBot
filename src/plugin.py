@@ -147,25 +147,41 @@ class PluginManager:
         """
         # 识别指令
         command, args = self.find_command(text)
-        if not command:
-            return None
+        
+        # 如果带前缀，查找对应的插件处理
+        if command:
+            plugin = self._command_map.get(command)
+            if not plugin:
+                logger.debug(f"未找到指令：{command}")
+                return None
 
-        # 查找插件
-        plugin = self._command_map.get(command)
-        if not plugin:
-            logger.debug(f"未找到指令：{command}")
+            # 调用插件处理
+            logger.info(f"调用插件处理：{plugin.name}.{command}, args={args}")
+            try:
+                reply = plugin.handle(command, args, context)
+                if reply:
+                    logger.info(f"插件回复：{reply[:50]}...")
+                return reply
+            except Exception as e:
+                logger.error(f"插件处理失败：{plugin.name}.{command}, error={e}", exc_info=True)
+                return f"❌ 指令执行失败：{e}"
+        
+        # 如果不带前缀，遍历所有插件的 handle_direct 方法
+        text = text.strip()
+        if not text:
             return None
-
-        # 调用插件处理
-        logger.info(f"调用插件处理：{plugin.name}.{command}, args={args}")
-        try:
-            reply = plugin.handle(command, args, context)
-            if reply:
-                logger.info(f"插件回复：{reply[:50]}...")
-            return reply
-        except Exception as e:
-            logger.error(f"插件处理失败：{plugin.name}.{command}, error={e}", exc_info=True)
-            return f"❌ 指令执行失败：{e}"
+        
+        for plugin in self._plugins.values():
+            if hasattr(plugin, 'handle_direct'):
+                try:
+                    reply = plugin.handle_direct(text, context)
+                    if reply:
+                        logger.info(f"插件直接处理：{plugin.name}, text={text[:50]}...")
+                        return reply
+                except Exception as e:
+                    logger.error(f"插件直接处理失败：{plugin.name}, error={e}", exc_info=True)
+        
+        return None
 
     def list_plugins(self) -> List[Dict[str, str]]:
         """列出所有已注册的插件"""
