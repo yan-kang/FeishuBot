@@ -30,8 +30,20 @@ class MessageHandler:
         sender = message_info.get("sender_open_id", "unknown")
         logger.info(f"收到来自 {sender} 的消息：{content}")
 
-        # 生成回复
-        reply = self._generate_reply_sync(content, message_info)
+        # 先尝试插件处理
+        reply = None
+        plugin_manager = message_info.get("plugin_manager")
+        if plugin_manager:
+            logger.info("尝试插件处理...")
+            reply = plugin_manager.handle_message(content, message_info)
+            if reply:
+                logger.info(f"插件已处理回复")
+
+        # 如果插件未处理，使用默认回复
+        if not reply:
+            logger.info("使用默认回复...")
+            reply = self._generate_reply_sync(content, message_info)
+        
         logger.info(f"生成的回复：{reply}")
         
         if reply:

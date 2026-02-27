@@ -1,11 +1,13 @@
 """FeishuBot 主程序 - 使用飞书官方 SDK"""
 
 import logging
+import time
 import lark_oapi as lark
 from lark_oapi.api.im.v1 import *
 
 from .config import Config
 from .handler import MessageHandler
+from .plugin import PluginManager
 
 # 配置日志
 logging.basicConfig(
@@ -22,6 +24,23 @@ class FeishuBot:
         self.handler = MessageHandler(self)
         self.client = None
         self.ws_client = None
+        self.plugin_manager = PluginManager(command_prefix="/")
+        self.start_time = time.time()
+        self._load_plugins()
+
+    def _load_plugins(self):
+        """加载内置插件"""
+        logger.info("加载插件...")
+        
+        # 导入内置插件
+        import plugins
+        
+        # 注册插件
+        for plugin in plugins.__all__:
+            plugin_instance = getattr(plugins, plugin)
+            self.plugin_manager.register(plugin_instance)
+        
+        logger.info(f"已加载 {len(self.plugin_manager.list_plugins())} 个插件")
 
     def start(self):
         """启动机器人"""
@@ -90,6 +109,8 @@ class FeishuBot:
                     "content": message_content,
                     "sender_id": sender_id,
                     "sender_open_id": sender_id,
+                    "plugin_manager": self.plugin_manager,
+                    "start_time": self.start_time,
                 })
                 
         except Exception as e:
