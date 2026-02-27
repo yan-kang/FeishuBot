@@ -75,7 +75,7 @@ class DouluoPlugin(Plugin):
         return "斗罗大陆文字游戏"
 
     def commands(self) -> List[str]:
-        # 同时注册带前缀和不带前缀的指令
+        # 只注册不带前缀的指令
         unprefixed = [
             "签到", "修炼", "猎魂", "背包",
             "商店", "任务", "魂环", "魂技",
@@ -84,11 +84,7 @@ class DouluoPlugin(Plugin):
             "帮助", "命令列表", "说明", "菜单",
             "攻击", "技能", "逃跑", "使用", "吸收魂环", "吸收", "融合魂环"
         ]
-        # 同时注册带前缀的版本
-        prefixed = ["/" + cmd for cmd in unprefixed]
-        # 添加根指令
-        prefixed.extend(["/斗罗", "/dl"])
-        return unprefixed + prefixed
+        return unprefixed
 
     def handle(self, command: str, args: List[str], context: Dict[str, Any]) -> Optional[str]:
         """

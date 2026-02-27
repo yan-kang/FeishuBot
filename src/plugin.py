@@ -57,12 +57,11 @@ class PluginManager:
         初始化插件管理器
         
         Args:
-            command_prefix: 指令前缀，默认为 "/"
+            command_prefix: 指令前缀，默认为 "/"（保留参数但不再使用）
         """
         self._plugins: Dict[str, Plugin] = {}
-        self._command_map: Dict[str, Plugin] = {}  # 指令 -> 插件映射（支持带/不带前缀）
-        self._prefix = command_prefix
-        logger.info(f"PluginManager 初始化完成，指令前缀：{self._prefix}")
+        self._command_map: Dict[str, Plugin] = {}  # 指令 -> 插件映射（精确匹配）
+        logger.info(f"PluginManager 初始化完成")
 
     def register(self, plugin: Plugin) -> None:
         """
