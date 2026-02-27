@@ -1,0 +1,831 @@
+{
+    "soul_beasts": {
+        "white": {
+            "color": "WHITE",
+            "color_name": "白色",
+            "year_range": [1, 100],
+            "year_name": "十年",
+            "base_damage_multiplier": 1.0,
+            "base_mp_cost_multiplier": 1.0,
+            "beasts": [
+                {
+                    "name": "魔狼",
+                    "skill_name": "狼嚎",
+                    "skill_desc": "发出震慑灵魂的嚎叫",
+                    "skill_type": "CONTROL",
+                    "damage_bonus": 1.0,
+                    "hp_multiplier": 1.0,
+                    "attack_multiplier": 1.0,
+                    "defense_multiplier": 1.0,
+                    "speed_multiplier": 1.2
+                },
+                {
+                    "name": "野兔",
+                    "skill_name": "疾风跳",
+                    "skill_desc": "快速跳跃闪避攻击",
+                    "skill_type": "ASSIST",
+                    "damage_bonus": 0.8,
+                    "hp_multiplier": 0.8,
+                    "attack_multiplier": 0.8,
+                    "defense_multiplier": 0.8,
+                    "speed_multiplier": 1.5
+                },
+                {
+                    "name": "野猪",
+                    "skill_name": "野猪冲撞",
+                    "skill_desc": "猛烈冲撞敌人",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 1.2,
+                    "hp_multiplier": 1.3,
+                    "attack_multiplier": 1.2,
+                    "defense_multiplier": 1.0,
+                    "speed_multiplier": 0.9
+                },
+                {
+                    "name": "狐狸",
+                    "skill_name": "魅惑",
+                    "skill_desc": "魅惑敌人使其迷惑",
+                    "skill_type": "CONTROL",
+                    "damage_bonus": 0.9,
+                    "hp_multiplier": 0.9,
+                    "attack_multiplier": 0.9,
+                    "defense_multiplier": 0.9,
+                    "speed_multiplier": 1.1
+                },
+                {
+                    "name": "鹿",
+                    "skill_name": "治愈之光",
+                    "skill_desc": "释放治愈光芒恢复生命",
+                    "skill_type": "ASSIST",
+                    "damage_bonus": 0.7,
+                    "hp_multiplier": 1.0,
+                    "attack_multiplier": 0.7,
+                    "defense_multiplier": 1.0,
+                    "speed_multiplier": 1.3
+                },
+                {
+                    "name": "曼陀罗蛇",
+                    "skill_name": "蛇毒喷射",
+                    "skill_desc": "喷射毒液腐蚀敌人",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 1.1,
+                    "hp_multiplier": 0.9,
+                    "attack_multiplier": 1.2,
+                    "defense_multiplier": 0.8,
+                    "speed_multiplier": 1.1
+                },
+                {
+                    "name": "人面魔蛛",
+                    "skill_name": "蛛网束缚",
+                    "skill_desc": "喷射蛛网困住敌人",
+                    "skill_type": "CONTROL",
+                    "damage_bonus": 1.0,
+                    "hp_multiplier": 1.0,
+                    "attack_multiplier": 1.1,
+                    "defense_multiplier": 0.9,
+                    "speed_multiplier": 1.0
+                },
+                {
+                    "name": "火云犀甲牛",
+                    "skill_name": "火焰冲撞",
+                    "skill_desc": "带着火焰冲撞敌人",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 1.3,
+                    "hp_multiplier": 1.4,
+                    "attack_multiplier": 1.2,
+                    "defense_multiplier": 1.1,
+                    "speed_multiplier": 0.7
+                }
+            ]
+        },
+        "yellow": {
+            "color": "YELLOW",
+            "color_name": "黄色",
+            "year_range": [101, 1000],
+            "year_name": "百年",
+            "base_damage_multiplier": 2.0,
+            "base_mp_cost_multiplier": 1.5,
+            "beasts": [
+                {
+                    "name": "曼陀罗蛇",
+                    "skill_name": "曼陀罗毒雾",
+                    "skill_desc": "释放剧毒雾气持续伤害",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 1.3,
+                    "hp_multiplier": 1.0,
+                    "attack_multiplier": 1.4,
+                    "defense_multiplier": 0.9,
+                    "speed_multiplier": 1.1
+                },
+                {
+                    "name": "人面魔蛛",
+                    "skill_name": "人面蛛网",
+                    "skill_desc": "释放巨大蛛网困住敌人",
+                    "skill_type": "CONTROL",
+                    "damage_bonus": 1.2,
+                    "hp_multiplier": 1.1,
+                    "attack_multiplier": 1.3,
+                    "defense_multiplier": 1.0,
+                    "speed_multiplier": 0.9
+                },
+                {
+                    "name": "独狼",
+                    "skill_name": "孤狼之怒",
+                    "skill_desc": "激发孤狼的愤怒提升攻击",
+                    "skill_type": "ASSIST",
+                    "damage_bonus": 1.2,
+                    "hp_multiplier": 1.0,
+                    "attack_multiplier": 1.4,
+                    "defense_multiplier": 0.9,
+                    "speed_multiplier": 1.2
+                },
+                {
+                    "name": "疾风双头狼",
+                    "skill_name": "双头撕咬",
+                    "skill_desc": "两个头颅同时撕咬敌人",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 1.4,
+                    "hp_multiplier": 1.1,
+                    "attack_multiplier": 1.5,
+                    "defense_multiplier": 1.0,
+                    "speed_multiplier": 1.3
+                },
+                {
+                    "name": "鬼藤",
+                    "skill_name": "鬼藤缠绕",
+                    "skill_desc": "召唤鬼藤束缚敌人",
+                    "skill_type": "CONTROL",
+                    "damage_bonus": 1.1,
+                    "hp_multiplier": 1.1,
+                    "attack_multiplier": 1.0,
+                    "defense_multiplier": 1.0,
+                    "speed_multiplier": 1.0
+                },
+                {
+                    "name": "风狼",
+                    "skill_name": "风刃斩",
+                    "skill_desc": "召唤风刃切割敌人",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 1.2,
+                    "hp_multiplier": 0.9,
+                    "attack_multiplier": 1.3,
+                    "defense_multiplier": 0.8,
+                    "speed_multiplier": 1.4
+                },
+                {
+                    "name": "铁甲熊",
+                    "skill_name": "铁甲护体",
+                    "skill_desc": "凝聚铁甲提升防御",
+                    "skill_type": "ASSIST",
+                    "damage_bonus": 0.9,
+                    "hp_multiplier": 1.5,
+                    "attack_multiplier": 0.9,
+                    "defense_multiplier": 1.6,
+                    "speed_multiplier": 0.7
+                },
+                {
+                    "name": "斑斓猫",
+                    "skill_name": "幻影分身",
+                    "skill_desc": "制造幻影迷惑敌人",
+                    "skill_type": "CONTROL",
+                    "damage_bonus": 1.0,
+                    "hp_multiplier": 0.8,
+                    "attack_multiplier": 1.1,
+                    "defense_multiplier": 0.8,
+                    "speed_multiplier": 1.5
+                },
+                {
+                    "name": "九节翡翠",
+                    "skill_name": "翡翠毒雾",
+                    "skill_desc": "释放翡翠色毒雾",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 1.3,
+                    "hp_multiplier": 1.0,
+                    "attack_multiplier": 1.4,
+                    "defense_multiplier": 0.9,
+                    "speed_multiplier": 1.0
+                },
+                {
+                    "name": "长啄鹤",
+                    "skill_name": "长空啄击",
+                    "skill_desc": "从空中俯冲啄击",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 1.2,
+                    "hp_multiplier": 0.8,
+                    "attack_multiplier": 1.5,
+                    "defense_multiplier": 0.7,
+                    "speed_multiplier": 1.6
+                },
+                {
+                    "name": "金刚虎",
+                    "skill_name": "金刚虎扑",
+                    "skill_desc": "猛虎扑击",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 1.4,
+                    "hp_multiplier": 1.2,
+                    "attack_multiplier": 1.5,
+                    "defense_multiplier": 1.1,
+                    "speed_multiplier": 1.1
+                },
+                {
+                    "name": "飞天元帅",
+                    "skill_name": "空中指挥",
+                    "skill_desc": "在空中指挥攻击",
+                    "skill_type": "ASSIST",
+                    "damage_bonus": 1.1,
+                    "hp_multiplier": 1.0,
+                    "attack_multiplier": 1.2,
+                    "defense_multiplier": 1.0,
+                    "speed_multiplier": 1.4
+                },
+                {
+                    "name": "地府守卫",
+                    "skill_name": "冥界守护",
+                    "skill_desc": "召唤冥界力量守护",
+                    "skill_type": "DEFENSE",
+                    "damage_bonus": 1.0,
+                    "hp_multiplier": 1.4,
+                    "attack_multiplier": 1.0,
+                    "defense_multiplier": 1.5,
+                    "speed_multiplier": 0.8
+                }
+            ]
+        },
+        "purple": {
+            "color": "PURPLE",
+            "color_name": "紫色",
+            "year_range": [1001, 10000],
+            "year_name": "千年",
+            "base_damage_multiplier": 5.0,
+            "base_mp_cost_multiplier": 3.0,
+            "beasts": [
+                {
+                    "name": "人面魔蛛",
+                    "skill_name": "人面蛛网",
+                    "skill_desc": "释放巨大蛛网困住敌人",
+                    "skill_type": "CONTROL",
+                    "damage_bonus": 1.2,
+                    "hp_multiplier": 1.2,
+                    "attack_multiplier": 1.3,
+                    "defense_multiplier": 1.0,
+                    "speed_multiplier": 0.9
+                },
+                {
+                    "name": "地穴魔蛛",
+                    "skill_name": "地穴陷阱",
+                    "skill_desc": "制造地穴陷阱突袭敌人",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 1.4,
+                    "hp_multiplier": 1.0,
+                    "attack_multiplier": 1.5,
+                    "defense_multiplier": 0.9,
+                    "speed_multiplier": 1.0
+                },
+                {
+                    "name": "凤尾鸡冠蛇",
+                    "skill_name": "凤尾毒焰",
+                    "skill_desc": "喷射带毒火焰",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 1.3,
+                    "hp_multiplier": 1.1,
+                    "attack_multiplier": 1.4,
+                    "defense_multiplier": 0.9,
+                    "speed_multiplier": 1.1
+                },
+                {
+                    "name": "泰坦巨猿",
+                    "skill_name": "泰坦之怒",
+                    "skill_desc": "激发泰坦之力重击敌人",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 1.6,
+                    "hp_multiplier": 1.8,
+                    "attack_multiplier": 1.6,
+                    "defense_multiplier": 1.4,
+                    "speed_multiplier": 0.6
+                },
+                {
+                    "name": "天青牛蟒",
+                    "skill_name": "天青迟钝",
+                    "skill_desc": "迟缓敌人行动",
+                    "skill_type": "CONTROL",
+                    "damage_bonus": 1.3,
+                    "hp_multiplier": 1.5,
+                    "attack_multiplier": 1.2,
+                    "defense_multiplier": 1.3,
+                    "speed_multiplier": 0.8
+                },
+                {
+                    "name": "火舞凤凰",
+                    "skill_name": "火舞旋风",
+                    "skill_desc": "火焰旋风攻击敌人",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 1.5,
+                    "hp_multiplier": 1.1,
+                    "attack_multiplier": 1.6,
+                    "defense_multiplier": 0.9,
+                    "speed_multiplier": 1.2
+                },
+                {
+                    "name": "大力金刚熊",
+                    "skill_name": "金刚怒目",
+                    "skill_desc": "激发金刚之力",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 1.7,
+                    "hp_multiplier": 1.9,
+                    "attack_multiplier": 1.7,
+                    "defense_multiplier": 1.5,
+                    "speed_multiplier": 0.5
+                }
+            ]
+        },
+        "black": {
+            "color": "BLACK",
+            "color_name": "黑色",
+            "year_range": [10001, 100000],
+            "year_name": "万年",
+            "base_damage_multiplier": 15.0,
+            "base_mp_cost_multiplier": 8.0,
+            "beasts": [
+                {
+                    "name": "泰坦巨猿",
+                    "skill_name": "泰坦陨石",
+                    "skill_desc": "召唤陨石砸向敌人",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 2.0,
+                    "hp_multiplier": 2.2,
+                    "attack_multiplier": 2.0,
+                    "defense_multiplier": 1.8,
+                    "speed_multiplier": 0.5
+                },
+                {
+                    "name": "天青牛蟒",
+                    "skill_name": "天青寂灭雷霆",
+                    "skill_desc": "召唤寂灭雷霆轰击敌人",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 1.9,
+                    "hp_multiplier": 2.0,
+                    "attack_multiplier": 1.9,
+                    "defense_multiplier": 1.7,
+                    "speed_multiplier": 0.7
+                },
+                {
+                    "name": "人面魔蛛",
+                    "skill_name": "人面魔蛛网",
+                    "skill_desc": "释放万年蛛网",
+                    "skill_type": "CONTROL",
+                    "damage_bonus": 1.7,
+                    "hp_multiplier": 1.8,
+                    "attack_multiplier": 1.8,
+                    "defense_multiplier": 1.5,
+                    "speed_multiplier": 0.8
+                },
+                {
+                    "name": "暗金恐爪熊",
+                    "skill_name": "恐爪撕裂",
+                    "skill_desc": "暗金恐爪撕裂敌人",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 2.1,
+                    "hp_multiplier": 2.0,
+                    "attack_multiplier": 2.2,
+                    "defense_multiplier": 1.6,
+                    "speed_multiplier": 0.7
+                },
+                {
+                    "name": "鬼虎",
+                    "skill_name": "鬼影重重",
+                    "skill_desc": "制造鬼影迷惑敌人",
+                    "skill_type": "CONTROL",
+                    "damage_bonus": 1.6,
+                    "hp_multiplier": 1.5,
+                    "attack_multiplier": 1.7,
+                    "defense_multiplier": 1.3,
+                    "speed_multiplier": 1.4
+                },
+                {
+                    "name": "千钧蚁皇",
+                    "skill_name": "蚁皇威压",
+                    "skill_desc": "释放蚁皇威压",
+                    "skill_type": "CONTROL",
+                    "damage_bonus": 1.8,
+                    "hp_multiplier": 2.5,
+                    "attack_multiplier": 1.6,
+                    "defense_multiplier": 2.0,
+                    "speed_multiplier": 0.6
+                },
+                {
+                    "name": "冰碧蝎",
+                    "skill_name": "冰碧之毒",
+                    "skill_desc": "释放极致之冰毒素",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 1.9,
+                    "hp_multiplier": 1.7,
+                    "attack_multiplier": 1.8,
+                    "defense_multiplier": 1.9,
+                    "speed_multiplier": 0.7
+                },
+                {
+                    "name": "雪魔猿",
+                    "skill_name": "雪崩",
+                    "skill_desc": "引发雪崩攻击",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 1.8,
+                    "hp_multiplier": 2.0,
+                    "attack_multiplier": 1.9,
+                    "defense_multiplier": 1.7,
+                    "speed_multiplier": 0.6
+                },
+                {
+                    "name": "魔魂大白鲨",
+                    "skill_name": "魔魂冲击",
+                    "skill_desc": "魔魂之力冲击敌人",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 1.7,
+                    "hp_multiplier": 1.8,
+                    "attack_multiplier": 1.8,
+                    "defense_multiplier": 1.5,
+                    "speed_multiplier": 1.0
+                },
+                {
+                    "name": "大地之王",
+                    "skill_name": "大地震动",
+                    "skill_desc": "引发大地震动",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 1.9,
+                    "hp_multiplier": 2.3,
+                    "attack_multiplier": 1.8,
+                    "defense_multiplier": 2.0,
+                    "speed_multiplier": 0.5
+                },
+                {
+                    "name": "苍岗鹰",
+                    "skill_name": "苍鹰搏兔",
+                    "skill_desc": "如苍鹰般俯冲攻击",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 1.8,
+                    "hp_multiplier": 1.4,
+                    "attack_multiplier": 2.0,
+                    "defense_multiplier": 1.2,
+                    "speed_multiplier": 1.5
+                },
+                {
+                    "name": "噬魂蛛皇",
+                    "skill_name": "噬魂之网",
+                    "skill_desc": "吞噬敌人灵魂",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 2.0,
+                    "hp_multiplier": 1.7,
+                    "attack_multiplier": 2.1,
+                    "defense_multiplier": 1.5,
+                    "speed_multiplier": 0.8
+                }
+            ]
+        },
+        "red": {
+            "color": "RED",
+            "color_name": "红色",
+            "year_range": [100001, 200000],
+            "year_name": "十万年",
+            "base_damage_multiplier": 50.0,
+            "base_mp_cost_multiplier": 25.0,
+            "beasts": [
+                {
+                    "name": "泰坦巨猿",
+                    "skill_name": "泰坦陨石",
+                    "skill_desc": "召唤陨石砸向敌人",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 2.5,
+                    "hp_multiplier": 2.5,
+                    "attack_multiplier": 2.2,
+                    "defense_multiplier": 2.0,
+                    "speed_multiplier": 0.5
+                },
+                {
+                    "name": "天青牛蟒",
+                    "skill_name": "天青寂灭雷霆",
+                    "skill_desc": "召唤寂灭雷霆轰击敌人",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 2.3,
+                    "hp_multiplier": 2.0,
+                    "attack_multiplier": 2.0,
+                    "defense_multiplier": 1.8,
+                    "speed_multiplier": 0.8
+                },
+                {
+                    "name": "柔骨兔 (小舞)",
+                    "skill_name": "柔骨魅惑",
+                    "skill_desc": "魅惑敌人使其无法行动",
+                    "skill_type": "CONTROL",
+                    "damage_bonus": 1.8,
+                    "hp_multiplier": 1.2,
+                    "attack_multiplier": 1.5,
+                    "defense_multiplier": 1.2,
+                    "speed_multiplier": 1.5
+                },
+                {
+                    "name": "魔魂大白鲨 (小白)",
+                    "skill_name": "白鲨之怒",
+                    "skill_desc": "释放白鲨之怒",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 2.0,
+                    "hp_multiplier": 2.0,
+                    "attack_multiplier": 2.0,
+                    "defense_multiplier": 1.7,
+                    "speed_multiplier": 1.2
+                },
+                {
+                    "name": "邪魔虎鲸王",
+                    "skill_name": "邪魔吞噬",
+                    "skill_desc": "吞噬敌人魂力",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 2.2,
+                    "hp_multiplier": 1.8,
+                    "attack_multiplier": 2.3,
+                    "defense_multiplier": 1.5,
+                    "speed_multiplier": 1.0
+                },
+                {
+                    "name": "冰碧帝皇蝎 (冰帝)",
+                    "skill_name": "永冻冰域",
+                    "skill_desc": "冻结一切敌人",
+                    "skill_type": "CONTROL",
+                    "damage_bonus": 2.8,
+                    "hp_multiplier": 2.5,
+                    "attack_multiplier": 2.8,
+                    "defense_multiplier": 3.0,
+                    "speed_multiplier": 0.7
+                },
+                {
+                    "name": "冰天雪女 (雪帝)",
+                    "skill_name": "冰天雪地",
+                    "skill_desc": "制造冰天雪地环境",
+                    "skill_type": "CONTROL",
+                    "damage_bonus": 2.6,
+                    "hp_multiplier": 2.3,
+                    "attack_multiplier": 2.5,
+                    "defense_multiplier": 2.8,
+                    "speed_multiplier": 0.6
+                },
+                {
+                    "name": "翡翠天鹅 (碧姬)",
+                    "skill_name": "生命之泉",
+                    "skill_desc": "治愈一切伤痛",
+                    "skill_type": "ASSIST",
+                    "damage_bonus": 2.0,
+                    "hp_multiplier": 2.5,
+                    "attack_multiplier": 1.5,
+                    "defense_multiplier": 2.0,
+                    "speed_multiplier": 1.0
+                },
+                {
+                    "name": "妖眼魔树 (万妖王)",
+                    "skill_name": "万妖朝拜",
+                    "skill_desc": "召唤万妖围攻敌人",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 3.2,
+                    "hp_multiplier": 2.8,
+                    "attack_multiplier": 3.2,
+                    "defense_multiplier": 2.2,
+                    "speed_multiplier": 0.9
+                },
+                {
+                    "name": "三头赤魔獒 (赤王)",
+                    "skill_name": "三头地狱",
+                    "skill_desc": "三个头颅同时攻击",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 2.8,
+                    "hp_multiplier": 2.6,
+                    "attack_multiplier": 2.9,
+                    "defense_multiplier": 2.3,
+                    "speed_multiplier": 0.8
+                },
+                {
+                    "name": "暗金恐爪熊 (熊君)",
+                    "skill_name": "大地崩裂",
+                    "skill_desc": "震碎大地攻击敌人",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 3.5,
+                    "hp_multiplier": 4.0,
+                    "attack_multiplier": 3.0,
+                    "defense_multiplier": 3.5,
+                    "speed_multiplier": 0.4
+                },
+                {
+                    "name": "邪眼暴君主宰 (邪帝)",
+                    "skill_name": "邪眼凝视",
+                    "skill_desc": "邪眼凝视毁灭敌人",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 3.0,
+                    "hp_multiplier": 2.5,
+                    "attack_multiplier": 3.5,
+                    "defense_multiplier": 2.5,
+                    "speed_multiplier": 1.0
+                },
+                {
+                    "name": "金眼黑龙王 (帝天)",
+                    "skill_name": "龙神爪",
+                    "skill_desc": "龙神之力凝聚利爪",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 3.0,
+                    "hp_multiplier": 3.0,
+                    "attack_multiplier": 3.5,
+                    "defense_multiplier": 2.5,
+                    "speed_multiplier": 1.2
+                }
+            ]
+        },
+        "orange": {
+            "color": "ORANGE",
+            "color_name": "橙色",
+            "year_range": [200001, 1000000],
+            "year_name": "凶兽级",
+            "base_damage_multiplier": 150.0,
+            "base_mp_cost_multiplier": 75.0,
+            "beasts": [
+                {
+                    "name": "帝天",
+                    "skill_name": "龙神爪",
+                    "skill_desc": "龙神之力凝聚利爪",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 3.0,
+                    "hp_multiplier": 3.0,
+                    "attack_multiplier": 3.5,
+                    "defense_multiplier": 2.5,
+                    "speed_multiplier": 1.2
+                },
+                {
+                    "name": "碧姬",
+                    "skill_name": "生命之泉",
+                    "skill_desc": "治愈一切伤痛",
+                    "skill_type": "ASSIST",
+                    "damage_bonus": 2.0,
+                    "hp_multiplier": 2.5,
+                    "attack_multiplier": 1.5,
+                    "defense_multiplier": 2.0,
+                    "speed_multiplier": 1.0
+                },
+                {
+                    "name": "熊君",
+                    "skill_name": "大地崩裂",
+                    "skill_desc": "震碎大地攻击敌人",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 3.5,
+                    "hp_multiplier": 4.0,
+                    "attack_multiplier": 3.0,
+                    "defense_multiplier": 3.5,
+                    "speed_multiplier": 0.4
+                },
+                {
+                    "name": "万妖王",
+                    "skill_name": "万妖朝拜",
+                    "skill_desc": "召唤万妖围攻敌人",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 3.2,
+                    "hp_multiplier": 2.8,
+                    "attack_multiplier": 3.2,
+                    "defense_multiplier": 2.2,
+                    "speed_multiplier": 0.9
+                },
+                {
+                    "name": "冰帝",
+                    "skill_name": "永冻冰域",
+                    "skill_desc": "冻结一切敌人",
+                    "skill_type": "CONTROL",
+                    "damage_bonus": 2.8,
+                    "hp_multiplier": 2.5,
+                    "attack_multiplier": 2.8,
+                    "defense_multiplier": 3.0,
+                    "speed_multiplier": 0.7
+                }
+            ]
+        },
+        "gold": {
+            "color": "GOLD",
+            "color_name": "金色",
+            "year_range": [1000001, 999999999],
+            "year_name": "百万年",
+            "base_damage_multiplier": 500.0,
+            "base_mp_cost_multiplier": 200.0,
+            "beasts": [
+                {
+                    "name": "深海魔鲸王",
+                    "skill_name": "海神之怒",
+                    "skill_desc": "海神降下神罚",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 5.0,
+                    "hp_multiplier": 5.0,
+                    "attack_multiplier": 5.5,
+                    "defense_multiplier": 4.5,
+                    "speed_multiplier": 1.0
+                },
+                {
+                    "name": "天梦冰蚕",
+                    "skill_name": "精神冲击",
+                    "skill_desc": "强大精神力冲击敌人灵魂",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 4.5,
+                    "hp_multiplier": 3.0,
+                    "attack_multiplier": 6.0,
+                    "defense_multiplier": 2.5,
+                    "speed_multiplier": 1.5
+                },
+                {
+                    "name": "魔皇 (深海魔鲸王妻子)",
+                    "skill_name": "魔皇之怒",
+                    "skill_desc": "魔皇降下神罚",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 5.5,
+                    "hp_multiplier": 5.5,
+                    "attack_multiplier": 6.0,
+                    "defense_multiplier": 5.0,
+                    "speed_multiplier": 0.9
+                },
+                {
+                    "name": "金银龙王",
+                    "skill_name": "龙神降临",
+                    "skill_desc": "龙神之力降临",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 6.0,
+                    "hp_multiplier": 6.0,
+                    "attack_multiplier": 6.5,
+                    "defense_multiplier": 5.5,
+                    "speed_multiplier": 1.0
+                },
+                {
+                    "name": "龙神",
+                    "skill_name": "龙神灭世",
+                    "skill_desc": "龙神毁灭之力",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 7.0,
+                    "hp_multiplier": 7.0,
+                    "attack_multiplier": 7.5,
+                    "defense_multiplier": 6.5,
+                    "speed_multiplier": 1.0
+                },
+                {
+                    "name": "三眼金猊 (帝皇瑞兽)",
+                    "skill_name": "瑞兽祝福",
+                    "skill_desc": "获得神兽祝福",
+                    "skill_type": "ASSIST",
+                    "damage_bonus": 4.0,
+                    "hp_multiplier": 4.0,
+                    "attack_multiplier": 4.0,
+                    "defense_multiplier": 4.0,
+                    "speed_multiplier": 1.3
+                },
+                {
+                    "name": "暗魔邪神虎",
+                    "skill_name": "邪神之怒",
+                    "skill_desc": "邪神之力毁灭一切",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 6.5,
+                    "hp_multiplier": 5.5,
+                    "attack_multiplier": 7.0,
+                    "defense_multiplier": 5.0,
+                    "speed_multiplier": 1.1
+                },
+                {
+                    "name": "翠魔鸟",
+                    "skill_name": "翠魔之音",
+                    "skill_desc": "魔音攻击敌人灵魂",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 5.0,
+                    "hp_multiplier": 3.5,
+                    "attack_multiplier": 5.5,
+                    "defense_multiplier": 3.0,
+                    "speed_multiplier": 1.4
+                },
+                {
+                    "name": "雷鸣阎狱藤",
+                    "skill_name": "阎狱雷狱",
+                    "skill_desc": "雷电地狱攻击",
+                    "skill_type": "ATTACK",
+                    "damage_bonus": 5.5,
+                    "hp_multiplier": 4.5,
+                    "attack_multiplier": 5.8,
+                    "defense_multiplier": 4.0,
+                    "speed_multiplier": 0.9
+                },
+                {
+                    "name": "青玉",
+                    "skill_name": "青玉守护",
+                    "skill_desc": "青玉之力守护",
+                    "skill_type": "DEFENSE",
+                    "damage_bonus": 4.0,
+                    "hp_multiplier": 5.0,
+                    "attack_multiplier": 4.0,
+                    "defense_multiplier": 6.0,
+                    "speed_multiplier": 0.8
+                }
+            ]
+        }
+    },
+    "color_bonus": {
+        "WHITE": 1,
+        "YELLOW": 2,
+        "PURPLE": 5,
+        "BLACK": 15,
+        "RED": 50,
+        "ORANGE": 150,
+        "GOLD": 500
+    }
+}

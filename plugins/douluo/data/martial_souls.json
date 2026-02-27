@@ -1,0 +1,444 @@
+{
+    "martial_souls": {
+        "weapon": {
+            "type": "WEAPON",
+            "type_name": "器武魂",
+            "souls": [
+                {
+                    "name": "昊天锤",
+                    "quality": "DIVINE",
+                    "description": "顶级器武魂，力量系，强攻系",
+                    "base_hp": 100,
+                    "base_mp": 80,
+                    "base_attack": 150,
+                    "base_defense": 120,
+                    "base_speed": 60
+                },
+                {
+                    "name": "七杀剑",
+                    "quality": "LEGENDARY",
+                    "description": "顶级器武魂，攻击凌厉",
+                    "base_hp": 80,
+                    "base_mp": 100,
+                    "base_attack": 140,
+                    "base_defense": 90,
+                    "base_speed": 80
+                },
+                {
+                    "name": "破魂枪",
+                    "quality": "EPIC",
+                    "description": "器武魂，穿透力强",
+                    "base_hp": 90,
+                    "base_mp": 90,
+                    "base_attack": 130,
+                    "base_defense": 100,
+                    "base_speed": 70
+                },
+                {
+                    "name": "七宝琉璃塔",
+                    "quality": "LEGENDARY",
+                    "description": "最强辅助武魂，智力系",
+                    "base_hp": 70,
+                    "base_mp": 150,
+                    "base_attack": 60,
+                    "base_defense": 80,
+                    "base_speed": 90
+                },
+                {
+                    "name": "九宝琉璃塔",
+                    "quality": "DIVINE",
+                    "description": "七宝琉璃塔的进化形态，最强辅助",
+                    "base_hp": 80,
+                    "base_mp": 180,
+                    "base_attack": 70,
+                    "base_defense": 90,
+                    "base_speed": 100
+                },
+                {
+                    "name": "三生镇魂鼎",
+                    "quality": "EPIC",
+                    "description": "器武魂，防御强大",
+                    "base_hp": 150,
+                    "base_mp": 80,
+                    "base_attack": 90,
+                    "base_defense": 140,
+                    "base_speed": 50
+                },
+                {
+                    "name": "九凤来仪笛",
+                    "quality": "EPIC",
+                    "description": "器武魂，音波攻击",
+                    "base_hp": 70,
+                    "base_mp": 120,
+                    "base_attack": 110,
+                    "base_defense": 70,
+                    "base_speed": 90
+                },
+                {
+                    "name": "玄铁剑",
+                    "quality": "RARE",
+                    "description": "器武魂，沉稳厚重",
+                    "base_hp": 80,
+                    "base_mp": 70,
+                    "base_attack": 100,
+                    "base_defense": 90,
+                    "base_speed": 60
+                },
+                {
+                    "name": "金蛇剑",
+                    "quality": "RARE",
+                    "description": "器武魂，灵活迅捷",
+                    "base_hp": 70,
+                    "base_mp": 80,
+                    "base_attack": 110,
+                    "base_defense": 70,
+                    "base_speed": 100
+                },
+                {
+                    "name": "铁剑",
+                    "quality": "COMMON",
+                    "description": "普通的铁剑，新手武器",
+                    "base_hp": 80,
+                    "base_mp": 50,
+                    "base_attack": 60,
+                    "base_defense": 40,
+                    "base_speed": 50
+                },
+                {
+                    "name": "木棍",
+                    "quality": "COMMON",
+                    "description": "普通的木棍",
+                    "base_hp": 90,
+                    "base_mp": 40,
+                    "base_attack": 50,
+                    "base_defense": 45,
+                    "base_speed": 55
+                },
+                {
+                    "name": "短刀",
+                    "quality": "COMMON",
+                    "description": "短小的刀",
+                    "base_hp": 85,
+                    "base_mp": 45,
+                    "base_attack": 55,
+                    "base_defense": 42,
+                    "base_speed": 52
+                }
+            ]
+        },
+        "beast": {
+            "type": "BEAST",
+            "type_name": "兽武魂",
+            "souls": [
+                {
+                    "name": "蓝电霸王龙",
+                    "quality": "LEGENDARY",
+                    "description": "强横兽武魂，雷电属性",
+                    "base_hp": 120,
+                    "base_mp": 100,
+                    "base_attack": 140,
+                    "base_defense": 110,
+                    "base_speed": 80
+                },
+                {
+                    "name": "六翼天使",
+                    "quality": "DIVINE",
+                    "description": "顶级武魂，精神冲击，敏捷系",
+                    "base_hp": 100,
+                    "base_mp": 130,
+                    "base_attack": 120,
+                    "base_defense": 100,
+                    "base_speed": 130
+                },
+                {
+                    "name": "金龙王",
+                    "quality": "DIVINE",
+                    "description": "顶级武魂，力量无双",
+                    "base_hp": 180,
+                    "base_mp": 90,
+                    "base_attack": 160,
+                    "base_defense": 150,
+                    "base_speed": 70
+                },
+                {
+                    "name": "银龙王",
+                    "quality": "DIVINE",
+                    "description": "顶级武魂，元素掌控",
+                    "base_hp": 140,
+                    "base_mp": 160,
+                    "base_attack": 140,
+                    "base_defense": 120,
+                    "base_speed": 90
+                },
+                {
+                    "name": "幽冥灵猫",
+                    "quality": "EPIC",
+                    "description": "兽武魂，敏攻系",
+                    "base_hp": 80,
+                    "base_mp": 90,
+                    "base_attack": 110,
+                    "base_defense": 70,
+                    "base_speed": 140
+                },
+                {
+                    "name": "邪眸白虎",
+                    "quality": "EPIC",
+                    "description": "兽武魂，强攻系",
+                    "base_hp": 130,
+                    "base_mp": 80,
+                    "base_attack": 130,
+                    "base_defense": 110,
+                    "base_speed": 90
+                },
+                {
+                    "name": "柔骨兔",
+                    "quality": "RARE",
+                    "description": "兽武魂，敏攻系",
+                    "base_hp": 90,
+                    "base_mp": 100,
+                    "base_attack": 100,
+                    "base_defense": 80,
+                    "base_speed": 130
+                },
+                {
+                    "name": "邪火凤凰",
+                    "quality": "LEGENDARY",
+                    "description": "稀有武魂，火焰属性",
+                    "base_hp": 100,
+                    "base_mp": 120,
+                    "base_attack": 130,
+                    "base_defense": 90,
+                    "base_speed": 110
+                },
+                {
+                    "name": "冰碧蝎",
+                    "quality": "LEGENDARY",
+                    "description": "极致之冰武魂",
+                    "base_hp": 110,
+                    "base_mp": 130,
+                    "base_attack": 120,
+                    "base_defense": 130,
+                    "base_speed": 80
+                },
+                {
+                    "name": "泰坦巨猿",
+                    "quality": "LEGENDARY",
+                    "description": "兽武魂，力量强大",
+                    "base_hp": 160,
+                    "base_mp": 70,
+                    "base_attack": 150,
+                    "base_defense": 140,
+                    "base_speed": 60
+                },
+                {
+                    "name": "火凤凰",
+                    "quality": "EPIC",
+                    "description": "兽武魂，火焰属性",
+                    "base_hp": 100,
+                    "base_mp": 110,
+                    "base_attack": 120,
+                    "base_defense": 90,
+                    "base_speed": 100
+                },
+                {
+                    "name": "碧磷蛇",
+                    "quality": "RARE",
+                    "description": "兽武魂，毒属性",
+                    "base_hp": 90,
+                    "base_mp": 100,
+                    "base_attack": 110,
+                    "base_defense": 80,
+                    "base_speed": 110
+                },
+                {
+                    "name": "小蛇",
+                    "quality": "COMMON",
+                    "description": "普通的小蛇",
+                    "base_hp": 70,
+                    "base_mp": 50,
+                    "base_attack": 55,
+                    "base_defense": 35,
+                    "base_speed": 65
+                },
+                {
+                    "name": "野兔",
+                    "quality": "COMMON",
+                    "description": "敏捷的野兔",
+                    "base_hp": 65,
+                    "base_mp": 45,
+                    "base_attack": 45,
+                    "base_defense": 30,
+                    "base_speed": 75
+                }
+            ]
+        },
+        "plant": {
+            "type": "PLANT",
+            "type_name": "植物武魂",
+            "souls": [
+                {
+                    "name": "蓝银皇",
+                    "quality": "DIVINE",
+                    "description": "顶级武魂，不死之身",
+                    "base_hp": 120,
+                    "base_mp": 140,
+                    "base_attack": 100,
+                    "base_defense": 110,
+                    "base_speed": 90
+                },
+                {
+                    "name": "蓝银草",
+                    "quality": "COMMON",
+                    "description": "废武魂，可进化",
+                    "base_hp": 60,
+                    "base_mp": 80,
+                    "base_attack": 50,
+                    "base_defense": 60,
+                    "base_speed": 70
+                },
+                {
+                    "name": "奇茸通天菊",
+                    "quality": "EPIC",
+                    "description": "植物武魂，仙品",
+                    "base_hp": 100,
+                    "base_mp": 130,
+                    "base_attack": 90,
+                    "base_defense": 100,
+                    "base_speed": 80
+                },
+                {
+                    "name": "九心海棠",
+                    "quality": "LEGENDARY",
+                    "description": "植物武魂，最强治疗",
+                    "base_hp": 110,
+                    "base_mp": 150,
+                    "base_attack": 70,
+                    "base_defense": 100,
+                    "base_speed": 80
+                },
+                {
+                    "name": "鬼藤",
+                    "quality": "RARE",
+                    "description": "植物武魂，控制能力强",
+                    "base_hp": 90,
+                    "base_mp": 110,
+                    "base_attack": 80,
+                    "base_defense": 90,
+                    "base_speed": 70
+                },
+                {
+                    "name": "幽香绮罗仙品",
+                    "quality": "EPIC",
+                    "description": "植物武魂，仙品",
+                    "base_hp": 80,
+                    "base_mp": 140,
+                    "base_attack": 90,
+                    "base_defense": 80,
+                    "base_speed": 90
+                },
+                {
+                    "name": "八角玄冰草",
+                    "quality": "EPIC",
+                    "description": "植物武魂，仙品，冰属性",
+                    "base_hp": 100,
+                    "base_mp": 130,
+                    "base_attack": 85,
+                    "base_defense": 95,
+                    "base_speed": 75
+                },
+                {
+                    "name": "野草",
+                    "quality": "COMMON",
+                    "description": "普通的野草",
+                    "base_hp": 95,
+                    "base_mp": 60,
+                    "base_attack": 40,
+                    "base_defense": 50,
+                    "base_speed": 45
+                },
+                {
+                    "name": "藤蔓",
+                    "quality": "COMMON",
+                    "description": "有韧性的藤蔓",
+                    "base_hp": 100,
+                    "base_mp": 55,
+                    "base_attack": 42,
+                    "base_defense": 52,
+                    "base_speed": 48
+                }
+            ]
+        },
+        "body": {
+            "type": "BODY",
+            "type_name": "本体武魂",
+            "souls": [
+                {
+                    "name": "灵眸",
+                    "quality": "LEGENDARY",
+                    "description": "本体武魂，精神属性",
+                    "base_hp": 80,
+                    "base_mp": 150,
+                    "base_attack": 110,
+                    "base_defense": 90,
+                    "base_speed": 100
+                },
+                {
+                    "name": "时空之龙",
+                    "quality": "DIVINE",
+                    "description": "顶级武魂，时空属性",
+                    "base_hp": 130,
+                    "base_mp": 160,
+                    "base_attack": 140,
+                    "base_defense": 120,
+                    "base_speed": 110
+                },
+                {
+                    "name": "修罗之瞳",
+                    "quality": "DIVINE",
+                    "description": "本体武魂，杀戮属性",
+                    "base_hp": 100,
+                    "base_mp": 140,
+                    "base_attack": 150,
+                    "base_defense": 100,
+                    "base_speed": 120
+                },
+                {
+                    "name": "死灵圣法神",
+                    "quality": "DIVINE",
+                    "description": "顶级武魂，亡灵属性",
+                    "base_hp": 110,
+                    "base_mp": 170,
+                    "base_attack": 130,
+                    "base_defense": 110,
+                    "base_speed": 90
+                },
+                {
+                    "name": "普通手臂",
+                    "quality": "COMMON",
+                    "description": "普通人的手臂",
+                    "base_hp": 90,
+                    "base_mp": 50,
+                    "base_attack": 50,
+                    "base_defense": 45,
+                    "base_speed": 50
+                }
+            ]
+        },
+        "food": {
+            "type": "WEAPON",
+            "type_name": "食物武魂",
+            "souls": [
+                {
+                    "name": "香肠",
+                    "quality": "RARE",
+                    "description": "食物武魂，智力系，辅助型",
+                    "base_hp": 70,
+                    "base_mp": 120,
+                    "base_attack": 50,
+                    "base_defense": 70,
+                    "base_speed": 80
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,76 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "name": "经验丹",
+      "type": "CONSUMABLE",
+      "desc": "使用后获得 100 点经验",
+      "price": 100,
+      "effect_value": 100,
+      "count": 1
+    },
+    {
+      "id": 2,
+      "name": "魂力药剂",
+      "type": "CONSUMABLE",
+      "desc": "使用后恢复魂力 100%",
+      "price": 50,
+      "effect_value": 50,
+      "count": 1
+    },
+    {
+      "id": 3,
+      "name": "治疗药水",
+      "type": "CONSUMABLE",
+      "desc": "使用后恢复生命值 100%",
+      "price": 80,
+      "effect_value": 100,
+      "count": 1
+    },
+    {
+      "id": 4,
+      "name": "魂石",
+      "type": "MATERIAL",
+      "desc": "用于强化魂环",
+      "price": 100,
+      "effect_value": 0,
+      "count": 1
+    },
+    {
+      "id": 5,
+      "name": "魂环碎片",
+      "type": "MATERIAL",
+      "desc": "用于合成魂环",
+      "price": 200,
+      "effect_value": 0,
+      "count": 1
+    },
+    {
+      "id": 6,
+      "name": "转生丹",
+      "type": "SPECIAL",
+      "desc": "使用后可以重新进行武魂觉醒",
+      "price": 1000,
+      "effect_value": 0,
+      "count": 1
+    },
+    {
+      "id": 7,
+      "name": "复活丹",
+      "type": "SPECIAL",
+      "desc": "死亡后使用可立即复活，恢复 50% 生命值和魂力",
+      "price": 500,
+      "effect_value": 50,
+      "count": 1
+    },
+    {
+      "id": 8,
+      "name": "传灵塔令牌",
+      "type": "SPECIAL",
+      "desc": "进入传灵塔升级魂环的必备物品",
+      "price": 1000,
+      "effect_value": 0,
+      "count": 1
+    }
+  ]
+}

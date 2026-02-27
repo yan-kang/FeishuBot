@@ -26,6 +26,9 @@ logs/
 .DS_Store
 Thumbs.db
 
-# Runtime data
-data/
+# Runtime data (player saves)
+data/players/
 plugins/douluo/data/players/
+
+# Allow game data files
+!plugins/douluo/data/*.json

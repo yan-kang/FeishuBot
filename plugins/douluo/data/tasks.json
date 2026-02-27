@@ -1,0 +1,95 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "name": "每日签到",
+      "type": "DAILY",
+      "desc": "完成每日签到",
+      "target": {
+        "sign_in": 1
+      },
+      "progress": {
+        "sign_in": 1
+      },
+      "rewards": {
+        "gold": 50,
+        "exp": 50
+      },
+      "status": "REWARDED",
+      "level_requirement": 1
+    },
+    {
+      "id": 2,
+      "name": "修炼达人",
+      "type": "DAILY",
+      "desc": "进行3次修炼",
+      "target": {
+        "cultivation": 3
+      },
+      "progress": {
+        "cultivation": 3
+      },
+      "rewards": {
+        "gold": 100,
+        "exp": 100
+      },
+      "status": "COMPLETED",
+      "level_requirement": 1
+    },
+    {
+      "id": 3,
+      "name": "猎魂新手",
+      "type": "DAILY",
+      "desc": "猎杀1只魂兽",
+      "target": {
+        "hunt_soul": 1
+      },
+      "progress": {
+        "hunt_soul": 1
+      },
+      "rewards": {
+        "gold": 150,
+        "exp": 150
+      },
+      "status": "COMPLETED",
+      "level_requirement": 1
+    },
+    {
+      "id": 4,
+      "name": "消费达人",
+      "type": "DAILY",
+      "desc": "消费100金币",
+      "target": {
+        "spend_gold": 100
+      },
+      "progress": {
+        "spend_gold": 100
+      },
+      "rewards": {
+        "gold": 20,
+        "exp": 50
+      },
+      "status": "COMPLETED",
+      "level_requirement": 1
+    },
+    {
+      "id": 5,
+      "name": "初入斗罗",
+      "type": "MAIN",
+      "desc": "创建角色并达到10级",
+      "target": {
+        "reach_level": 10
+      },
+      "progress": {
+        "reach_level": 10
+      },
+      "rewards": {
+        "gold": 500,
+        "exp": 500,
+        "soul_stone": 10
+      },
+      "status": "COMPLETED",
+      "level_requirement": 1
+    }
+  ]
+}
