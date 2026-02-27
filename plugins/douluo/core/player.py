@@ -1,13 +1,13 @@
 from dataclasses import dataclass, field
 from typing import List, Dict, Optional, TYPE_CHECKING
-from src.core.data_types import PlayerLevelTitle
-from src.utils.time_helper import TimeHelper
+from douluo.core.data_types import PlayerLevelTitle
+from douluo.utils.time_helper import TimeHelper
 
 if TYPE_CHECKING:
-    from src.core.martial_soul import MartialSoul
-    from src.core.soul_ring import SoulRing
-    from src.core.soul_skill import SoulSkill
-    from src.core.item import Item
+    from douluo.core.martial_soul import MartialSoul
+    from douluo.core.soul_ring import SoulRing
+    from douluo.core.soul_skill import SoulSkill
+    from douluo.core.item import Item
 
 @dataclass
 class Player:
@@ -209,7 +209,7 @@ class Player:
         if self.IsAtLevelCap():
             print(f"你已达到当前等级上限，需要吸收第{len(self.mSoulRings) + 1}个魂环才能继续突破！")
         
-        from src.data.task_manager import TaskManager
+        from douluo.data.task_manager import TaskManager
         task_manager = TaskManager()
         for task in task_manager.GetAllTasks():
             if "reach_level" in task.mTarget:
@@ -514,10 +514,10 @@ class Player:
         Returns:
             玩家对象
         """
-        from src.core.martial_soul import MartialSoul
-        from src.core.soul_ring import SoulRing
-        from src.core.soul_skill import SoulSkill
-        from src.core.item import Item
+        from douluo.core.martial_soul import MartialSoul
+        from douluo.core.soul_ring import SoulRing
+        from douluo.core.soul_skill import SoulSkill
+        from douluo.core.item import Item
         
         player = cls(
             mName=data.get("name", "未知"),

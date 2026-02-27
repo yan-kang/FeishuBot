@@ -11,10 +11,10 @@ import random
 import math
 from datetime import datetime, timedelta
 from typing import Dict, Any, Optional, List, Tuple
-from src.core.player import Player
-from src.core.soul_ring import SoulRing
-from src.core.soul_skill import SoulSkill
-from src.core.data_types import SoulRingColor
+from douluo.core.player import Player
+from douluo.core.soul_ring import SoulRing
+from douluo.core.soul_skill import SoulSkill
+from douluo.core.data_types import SoulRingColor
 
 
 class SpiritTowerSystem:
@@ -297,7 +297,7 @@ class SpiritTowerSystem:
         Args:
             ring: 魂环对象
         """
-        from src.data.soul_beast_manager import SoulBeastManager
+        from douluo.data.soul_beast_manager import SoulBeastManager
         
         # 根据新的年限重新计算魂环颜色
         beast_manager = SoulBeastManager()

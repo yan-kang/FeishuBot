@@ -5,11 +5,11 @@ import hashlib
 import base64
 import hmac
 
-from src.config import Config
-from src.bot.feishu_client import FeishuClient
-from src.bot.player_manager import PlayerManager
-from src.bot.command_adapter import CommandAdapter
-from src.bot.message_builder import MessageBuilder
+from douluo.config import Config
+from douluo.bot.feishu_client import FeishuClient
+from douluo.bot.player_manager import PlayerManager
+from douluo.bot.command_adapter import CommandAdapter
+from douluo.bot.message_builder import MessageBuilder
 
 class MessageEvent:
     """消息事件"""

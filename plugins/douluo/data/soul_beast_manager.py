@@ -1,6 +1,6 @@
 from typing import Dict, Any, List, Optional
-from src.utils.json_helper import JsonHelper
-from src.core.data_types import SoulRingColor, SkillType
+from douluo.utils.json_helper import JsonHelper
+from douluo.core.data_types import SoulRingColor, SkillType
 import math
 
 
@@ -95,7 +95,7 @@ class SoulBeastManager:
         Returns:
             随机魂兽数据字典
         """
-        from src.utils.random_helper import RandomHelper
+        from douluo.utils.random_helper import RandomHelper
         
         beasts = self.GetAllBeastsByColor(color)
         if beasts:

@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 from typing import Dict, Any
-from src.core.data_types import ItemType
+from douluo.core.data_types import ItemType
 
 @dataclass
 class Item:
@@ -133,9 +133,9 @@ class Item:
         Returns:
             返回结果消息字符串
         """
-        from src.core.data_types import MartialSoulType, MartialSoulQuality
-        from src.core.martial_soul import MartialSoul
-        from src.data.martial_soul_manager import GetSoulManager
+        from douluo.core.data_types import MartialSoulType, MartialSoulQuality
+        from douluo.core.martial_soul import MartialSoul
+        from douluo.data.martial_soul_manager import GetSoulManager
         
         # 保存旧武魂名称用于显示
         old_soul_name = player.mMartialSoul.mName if player.mMartialSoul else "无"

@@ -1,7 +1,7 @@
 from typing import Dict, List, Optional
 import json
 import os
-from src.core.task import Task, TaskType, TaskStatus
+from douluo.core.task import Task, TaskType, TaskStatus
 
 class TaskManager:
     """任务管理器类"""

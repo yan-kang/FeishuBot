@@ -8,7 +8,7 @@
 import json
 import os
 from typing import Dict, Any, Optional, List
-from src.core.data_types import MartialSoulType, MartialSoulQuality
+from douluo.core.data_types import MartialSoulType, MartialSoulQuality
 
 
 class MartialSoulManager:

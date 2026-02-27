@@ -27,15 +27,14 @@ class DouluoPlugin(Plugin):
             old_cwd = os.getcwd()
             old_path = sys.path.copy()
             
-            # 清除可能冲突的 src 模块
+            # 清除可能冲突的模块
             for mod_name in list(sys.modules.keys()):
-                if mod_name == 'src' or mod_name.startswith('douluo.'):
+                if mod_name == 'src' or mod_name.startswith('douluo'):
                     if mod_name in sys.modules:
                         del sys.modules[mod_name]
             
             # 添加 douluo 目录到路径
-            sys.path.insert(0, DOULUO_DIR)
-            os.chdir(DOULUO_DIR)
+            sys.path.insert(0, PLUGIN_DIR)
             
             # 导入游戏核心模块（从 plugins/douluo 目录）
             from douluo.config import Config
@@ -55,7 +54,6 @@ class DouluoPlugin(Plugin):
             print("[DouluoPlugin] 游戏初始化成功")
             
             # 恢复
-            os.chdir(old_cwd)
             sys.path = old_path
             
         except Exception as e:

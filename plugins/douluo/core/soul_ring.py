@@ -1,9 +1,9 @@
 from dataclasses import dataclass, field
 from typing import Dict, Any, Optional, TYPE_CHECKING
-from src.core.data_types import SoulRingColor, SkillType
+from douluo.core.data_types import SoulRingColor, SkillType
 
 if TYPE_CHECKING:
-    from src.core.soul_beast import SoulBeast
+    from douluo.core.soul_beast import SoulBeast
 
 @dataclass
 class SoulRing:

@@ -1,11 +1,11 @@
 from typing import Optional, Dict, Any
 import os
-from src.core.player import Player
-from src.core.martial_soul import MartialSoul
-from src.ui.ui_helper import UIHelper
-from src.ui.menu_manager import MenuManager
-from src.utils.json_helper import JsonHelper
-from src.core.data_types import MartialSoulType, MartialSoulQuality
+from douluo.core.player import Player
+from douluo.core.martial_soul import MartialSoul
+from douluo.ui.ui_helper import UIHelper
+from douluo.ui.menu_manager import MenuManager
+from douluo.utils.json_helper import JsonHelper
+from douluo.core.data_types import MartialSoulType, MartialSoulQuality
 
 class Game:
     """游戏主类"""
@@ -135,8 +135,8 @@ class Game:
         为新玩家随机生成一个武魂，包括类型和品质
         从武魂数据文件中读取武魂列表
         """
-        from src.data.martial_soul_manager import GetSoulManager
-        from src.utils.random_helper import RandomHelper
+        from douluo.data.martial_soul_manager import GetSoulManager
+        from douluo.utils.random_helper import RandomHelper
         
         # 使用武魂管理器从数据文件读取
         soul_manager = GetSoulManager()
@@ -270,7 +270,7 @@ class Game:
         
         执行每日签到逻辑，领取签到奖励
         """
-        from src.systems.sign_in_system import SignInSystem
+        from douluo.systems.sign_in_system import SignInSystem
         
         if not self.mPlayer:
             print("玩家未初始化！")
@@ -311,7 +311,7 @@ class Game:
         
         执行修炼逻辑，获取经验值
         """
-        from src.systems.cultivation_system import CultivationSystem
+        from douluo.systems.cultivation_system import CultivationSystem
         
         if not self.mPlayer:
             print("玩家未初始化！")
@@ -328,7 +328,7 @@ class Game:
         
         进入猎魂森林，猎杀魂兽获取魂环
         """
-        from src.systems.hunt_system import HuntSystem
+        from douluo.systems.hunt_system import HuntSystem
         
         if not self.mPlayer:
             print("玩家未初始化！")
@@ -345,8 +345,8 @@ class Game:
         
         显示玩家背包中的物品
         """
-        from src.systems.inventory_system import InventorySystem
-        from src.data.item_manager import ItemManager
+        from douluo.systems.inventory_system import InventorySystem
+        from douluo.data.item_manager import ItemManager
         
         if not self.mPlayer:
             print("玩家未初始化！")
@@ -448,8 +448,8 @@ class Game:
         
         进入商店购买物品
         """
-        from src.systems.shop_system import ShopSystem
-        from src.data.item_manager import ItemManager
+        from douluo.systems.shop_system import ShopSystem
+        from douluo.data.item_manager import ItemManager
         
         if not self.mPlayer:
             print("玩家未初始化！")
@@ -468,9 +468,9 @@ class Game:
         
         显示任务列表，领取任务奖励
         """
-        from src.data.task_manager import TaskManager
-        from src.core.task import TaskStatus
-        from src.ui.ui_helper import UIHelper
+        from douluo.data.task_manager import TaskManager
+        from douluo.core.task import TaskStatus
+        from douluo.ui.ui_helper import UIHelper
         
         if not self.mPlayer:
             print("玩家未初始化！")

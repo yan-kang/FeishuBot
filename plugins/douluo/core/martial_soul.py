@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 from typing import List, Dict, Any
-from src.core.data_types import MartialSoulType, MartialSoulQuality
+from douluo.core.data_types import MartialSoulType, MartialSoulQuality
 
 @dataclass
 class MartialSoul:

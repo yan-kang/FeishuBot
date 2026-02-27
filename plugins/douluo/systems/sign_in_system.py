@@ -1,10 +1,10 @@
 from typing import Dict, Any, Optional, Tuple, TYPE_CHECKING
-from src.utils.time_helper import TimeHelper
-from src.utils.random_helper import RandomHelper
-from src.core.player import Player
+from douluo.utils.time_helper import TimeHelper
+from douluo.utils.random_helper import RandomHelper
+from douluo.core.player import Player
 
 if TYPE_CHECKING:
-    from src.core.item import Item
+    from douluo.core.item import Item
 
 class SignInSystem:
     """签到系统类"""
@@ -67,8 +67,8 @@ class SignInSystem:
         self.GiveRewards(rewards)
         
         # 更新任务进度并自动领取奖励
-        from src.data.task_manager import TaskManager
-        from src.core.task import TaskStatus
+        from douluo.data.task_manager import TaskManager
+        from douluo.core.task import TaskStatus
         task_manager = TaskManager()
         for task in task_manager.GetAllTasks():
             if "sign_in" in task.mTarget:
@@ -149,9 +149,9 @@ class SignInSystem:
             item_name: 物品名称
             count: 物品数量
         """
-        from src.core.item import Item
-        from src.core.data_types import ItemType
-        from src.data.item_manager import ItemManager
+        from douluo.core.item import Item
+        from douluo.core.data_types import ItemType
+        from douluo.data.item_manager import ItemManager
         
         item_manager = ItemManager()
         

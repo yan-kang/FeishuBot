@@ -5,7 +5,7 @@ import hashlib
 import base64
 import hmac
 import json
-from src.config import Config
+from douluo.config import Config
 
 class FeishuClient:
     """飞书API客户端

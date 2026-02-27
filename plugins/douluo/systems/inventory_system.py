@@ -1,8 +1,8 @@
 from typing import Dict, List, Optional, Tuple
-from src.core.item import Item
-from src.core.player import Player
-from src.ui.ui_helper import UIHelper
-from src.data.item_manager import ItemManager
+from douluo.core.item import Item
+from douluo.core.player import Player
+from douluo.ui.ui_helper import UIHelper
+from douluo.data.item_manager import ItemManager
 
 class InventorySystem:
     """背包系统类"""

@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 from typing import Dict, Any, Optional
-from src.core.data_types import SkillType
+from douluo.core.data_types import SkillType
 
 @dataclass
 class SoulSkill:

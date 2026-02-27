@@ -3,7 +3,7 @@ import re
 import sys
 from dataclasses import dataclass
 
-from src.bot.player_manager import PlayerManager
+from douluo.bot.player_manager import PlayerManager
 
 @dataclass
 class CommandResult:
@@ -287,9 +287,9 @@ class CommandAdapter:
                 mMessage=f"角色名称已修改为：{name}！"
             )
         else:
-            from src.core.martial_soul import MartialSoul
-            from src.utils.random_helper import RandomHelper
-            from src.core.data_types import MartialSoulType, MartialSoulQuality
+            from douluo.core.martial_soul import MartialSoul
+            from douluo.utils.random_helper import RandomHelper
+            from douluo.core.data_types import MartialSoulType, MartialSoulQuality
             
             newPlayer = self.mPlayerManager.RegisterPlayer(userId, playerName=name)
             
@@ -374,7 +374,7 @@ class CommandAdapter:
                 mMessage="请先创建角色！"
             )
         
-        from src.systems.sign_in_system import SignInSystem
+        from douluo.systems.sign_in_system import SignInSystem
         signInSystem = SignInSystem(player)
         result = signInSystem.HandleSignIn()
         
@@ -451,8 +451,8 @@ class CommandAdapter:
         
         cultivationTime = params.get("time", 10)
         
-        from src.systems.cultivation_system import CultivationSystem
-        from src.core.data_types import CultivationPlace
+        from douluo.systems.cultivation_system import CultivationSystem
+        from douluo.core.data_types import CultivationPlace
         
         cultivationSystem = CultivationSystem(player)
         
@@ -559,8 +559,8 @@ class CommandAdapter:
                 mMessage=statusText
             )
         
-        from src.systems.battle_system import BattleSystem
-        from src.core.soul_beast import SoulBeast
+        from douluo.systems.battle_system import BattleSystem
+        from douluo.core.soul_beast import SoulBeast
         
         soulBeast = SoulBeast.GenerateRandomSoulBeast(player.mLevel, player.mHuntYearAdjustment)
         
@@ -807,8 +807,8 @@ class CommandAdapter:
                 mMessage="请先创建角色！"
             )
         
-        from src.systems.inventory_system import InventorySystem
-        from src.data.item_manager import ItemManager
+        from douluo.systems.inventory_system import InventorySystem
+        from douluo.data.item_manager import ItemManager
         
         itemManager = ItemManager()
         inventorySystem = InventorySystem(player, itemManager)
@@ -847,8 +847,8 @@ class CommandAdapter:
                         "━━━"
             )
         
-        from src.systems.inventory_system import InventorySystem
-        from src.data.item_manager import ItemManager
+        from douluo.systems.inventory_system import InventorySystem
+        from douluo.data.item_manager import ItemManager
         
         itemManager = ItemManager()
         inventorySystem = InventorySystem(player, itemManager)
@@ -982,8 +982,8 @@ class CommandAdapter:
                 mMessage="请先创建角色！"
             )
         
-        from src.systems.shop_system import ShopSystem
-        from src.data.item_manager import ItemManager
+        from douluo.systems.shop_system import ShopSystem
+        from douluo.data.item_manager import ItemManager
         
         itemManager = ItemManager()
         shopSystem = ShopSystem(player, itemManager)
@@ -1019,7 +1019,7 @@ class CommandAdapter:
             player.mGold -= total_price
             
             # 添加到背包
-            from src.core.item import Item
+            from douluo.core.item import Item
             new_item = Item(
                 mId=item.mId,
                 mName=item.mName,
@@ -1078,7 +1078,7 @@ class CommandAdapter:
                 mMessage="请先创建角色！"
             )
         
-        from src.data.task_manager import TaskManager
+        from douluo.data.task_manager import TaskManager
         
         taskManager = TaskManager()
         tasks = taskManager.GetAvailableTasks(player.mLevel)
@@ -1180,8 +1180,8 @@ class CommandAdapter:
             )
         
         # 可以吸收魂环
-        from src.core.soul_skill import SoulSkill
-        from src.core.data_types import SkillType
+        from douluo.core.soul_skill import SoulSkill
+        from douluo.core.data_types import SkillType
         
         player.mSoulRings.append(soul_ring)
         
@@ -1256,7 +1256,7 @@ class CommandAdapter:
                 mMessage="请先创建角色！"
             )
         
-        from src.data.item_manager import ItemManager
+        from douluo.data.item_manager import ItemManager
         itemManager = ItemManager()
         
         # 检查玩家是否死亡
@@ -1363,7 +1363,7 @@ class CommandAdapter:
 
     def _HandleSpiritTower(self, userId: str, player, params: Dict[str, Any]) -> CommandResult:
         """处理传灵塔命令 - 爬塔模式"""
-        from src.systems.spirit_tower_system import SpiritTowerSystem
+        from douluo.systems.spirit_tower_system import SpiritTowerSystem
         
         tower_system = SpiritTowerSystem(player)
         

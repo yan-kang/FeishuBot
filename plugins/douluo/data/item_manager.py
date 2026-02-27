@@ -1,8 +1,8 @@
 from typing import Dict, List, Optional
 import json
 import os
-from src.core.item import Item
-from src.core.data_types import ItemType
+from douluo.core.item import Item
+from douluo.core.data_types import ItemType
 
 class ItemManager:
     """物品管理器类"""

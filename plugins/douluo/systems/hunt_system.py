@@ -1,9 +1,9 @@
 from typing import Dict, Any, Optional
-from src.core.player import Player
-from src.core.soul_beast import SoulBeast
-from src.systems.battle_system import BattleSystem
-from src.ui.ui_helper import UIHelper
-from src.utils.random_helper import RandomHelper
+from douluo.core.player import Player
+from douluo.core.soul_beast import SoulBeast
+from douluo.systems.battle_system import BattleSystem
+from douluo.ui.ui_helper import UIHelper
+from douluo.utils.random_helper import RandomHelper
 
 class HuntSystem:
     """猎魂系统类"""
@@ -125,7 +125,7 @@ class HuntSystem:
             print(f"获得魂环：{result.get('soul_ring', '无')}")
             
             # 更新任务进度
-            from src.data.task_manager import TaskManager
+            from douluo.data.task_manager import TaskManager
             task_manager = TaskManager()
             for task in task_manager.GetAllTasks():
                 if "hunt_soul" in task.mTarget:
@@ -139,7 +139,7 @@ class HuntSystem:
             print("没有遇到魂兽。")
         
         # 更新任务进度
-        from src.data.task_manager import TaskManager
+        from douluo.data.task_manager import TaskManager
         task_manager = TaskManager()
         for task in task_manager.GetAllTasks():
             if "hunt_soul" in task.mTarget:

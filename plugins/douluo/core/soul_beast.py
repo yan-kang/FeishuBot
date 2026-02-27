@@ -1,7 +1,7 @@
 from dataclasses import dataclass, field
 from typing import Dict, Any, Optional
-from src.core.data_types import SoulRingColor, SkillType
-from src.utils.random_helper import RandomHelper
+from douluo.core.data_types import SoulRingColor, SkillType
+from douluo.utils.random_helper import RandomHelper
 
 @dataclass
 class SoulBeast:
@@ -160,7 +160,7 @@ class SoulBeast:
         Returns:
             随机生成的魂兽对象
         """
-        from src.data.soul_beast_manager import SoulBeastManager
+        from douluo.data.soul_beast_manager import SoulBeastManager
         
         manager = SoulBeastManager()
         

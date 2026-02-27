@@ -1,9 +1,9 @@
 from typing import Dict, Any, Optional
 import time
 from datetime import datetime, timedelta
-from src.core.player import Player
-from src.core.data_types import CultivationPlace
-from src.ui.ui_helper import UIHelper
+from douluo.core.player import Player
+from douluo.core.data_types import CultivationPlace
+from douluo.ui.ui_helper import UIHelper
 
 class CultivationSystem:
     """修炼系统类"""
@@ -192,7 +192,7 @@ class CultivationSystem:
         print(f"修炼期间恢复：生命 +{total_hp_recover}，魂力 +{total_mp_recover}")
         
         # 更新任务进度
-        from src.data.task_manager import TaskManager
+        from douluo.data.task_manager import TaskManager
         task_manager = TaskManager()
         for task in task_manager.GetAllTasks():
             if "cultivation" in task.mTarget:

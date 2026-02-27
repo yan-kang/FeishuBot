@@ -1,11 +1,11 @@
 from typing import Dict, Any, Optional, Tuple
 import time
 import sys
-from src.core.player import Player
-from src.core.soul_beast import SoulBeast
-from src.core.data_types import SkillType
-from src.ui.ui_helper import UIHelper
-from src.utils.random_helper import RandomHelper
+from douluo.core.player import Player
+from douluo.core.soul_beast import SoulBeast
+from douluo.core.data_types import SkillType
+from douluo.ui.ui_helper import UIHelper
+from douluo.utils.random_helper import RandomHelper
 
 class BattleSystem:
     """战斗系统类"""
@@ -267,8 +267,8 @@ class BattleSystem:
         absorb_hint = ""
         
         # 总是生成魂环（魂兽掉落）
-        from src.core.soul_ring import SoulRing
-        from src.core.soul_skill import SoulSkill
+        from douluo.core.soul_ring import SoulRing
+        from douluo.core.soul_skill import SoulSkill
         
         soul_ring = SoulRing.FromSoulBeast(self.mSoulBeast)
         

@@ -1,8 +1,8 @@
 from typing import Dict, List, Optional
-from src.core.item import Item
-from src.core.player import Player
-from src.ui.ui_helper import UIHelper
-from src.data.item_manager import ItemManager
+from douluo.core.item import Item
+from douluo.core.player import Player
+from douluo.ui.ui_helper import UIHelper
+from douluo.data.item_manager import ItemManager
 
 class ShopSystem:
     """商店系统类"""
@@ -117,7 +117,7 @@ class ShopSystem:
             print(f"购买成功！获得{item.mName}×{count}，花费{total_price}金币")
             
             # 更新任务进度
-            from src.data.task_manager import TaskManager
+            from douluo.data.task_manager import TaskManager
             task_manager = TaskManager()
             for task in task_manager.GetAllTasks():
                 if "spend_gold" in task.mTarget:

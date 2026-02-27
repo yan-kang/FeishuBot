@@ -1,5 +1,5 @@
 from typing import Dict, Any, List, Optional
-from src.bot.command_adapter import CommandResult
+from douluo.bot.command_adapter import CommandResult
 
 class MessageBuilder:
     """消息构建器

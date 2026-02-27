@@ -3,8 +3,8 @@ import os
 import json
 from dataclasses import asdict
 
-from src.config import Config
-from src.core.player import Player
+from douluo.config import Config
+from douluo.core.player import Player
 
 class UserMapping:
     """用户映射表"""
@@ -84,7 +84,7 @@ class UserMapping:
             feishuUserId: 飞书用户ID
         """
         if feishuUserId in self.mMappings:
-            from src.utils.time_helper import TimeHelper
+            from douluo.utils.time_helper import TimeHelper
             self.mMappings[feishuUserId]['last_active_time'] = TimeHelper.GetCurrentTimeString()
     
     def GetPlayerName(self, feishuUserId: str) -> Optional[str]:
