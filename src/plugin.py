@@ -79,20 +79,11 @@ class PluginManager:
         self._plugins[name] = plugin
         logger.info(f"注册插件：{name} v{plugin.version}")
 
-        # 注册指令映射：同时注册带前缀和不带前缀的形式
+        # 注册指令映射：精确匹配，注册什么就映射什么
         for cmd in plugin.commands():
             cmd_lower = cmd.lower()
-            # 注册原始指令
             self._command_map[cmd_lower] = plugin
-            # 如果指令带前缀，同时注册不带前缀的形式
-            if cmd_lower.startswith(self._prefix):
-                cmd_without_prefix = cmd_lower[1:]  # 去除前缀
-                self._command_map[cmd_without_prefix] = plugin
-            # 如果指令不带前缀，同时注册带前缀的形式
-            else:
-                cmd_with_prefix = self._prefix + cmd_lower
-                self._command_map[cmd_with_prefix] = plugin
-            logger.debug(f"  注册指令：{cmd} (映射：{cmd_lower})")
+            logger.debug(f"  注册指令：{cmd}")
 
     def unregister(self, plugin_name: str) -> bool:
         """
