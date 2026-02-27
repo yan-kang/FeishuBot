@@ -20,8 +20,16 @@ class BotConfig:
         self.mPort: int = 5000
         self.mDebug: bool = True
         
+        # 数据目录路径（相对于 douluo 插件目录）
         self.mDataDir: str = "data/players"
         self.mUserMappingsFile: str = "data/players/user_mappings.json"
+        
+        # 游戏数据文件路径
+        self.mItemsFile: str = "data/items.json"
+        self.mMartialSoulsFile: str = "data/martial_souls.json"
+        self.mSoulBeastsFile: str = "data/soul_beasts.json"
+        self.mTasksFile: str = "data/tasks.json"
+        self.mSpiritTowerFile: str = "data/spirit_tower.json"
     
     def LoadFromFile(self, configPath: str) -> None:
         """从配置文件加载
