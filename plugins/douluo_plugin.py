@@ -88,7 +88,7 @@ class DouluoPlugin(Plugin):
             "商店", "任务", "魂环", "魂技",
             "状态", "排行榜", "恢复", "传灵塔",
             "创建角色", "注册", "开始游戏", "新游戏", "创角",
-            "帮助", "help", "命令列表", "说明", "菜单",
+            "帮助", "命令列表", "说明", "菜单",
             "攻击", "技能", "逃跑", "使用", "吸收魂环", "吸收", "融合魂环"
         ]
         return prefixed + unprefixed
@@ -162,6 +162,11 @@ class DouluoPlugin(Plugin):
 
             text = text.strip()
             if not text:
+                return None
+
+            # 过滤系统命令（以 / 开头的命令）
+            # 这些命令应该由专门的系统插件处理（如 /help, /h, /?, /status 等）
+            if text.startswith("/"):
                 return None
 
             # 检查是否是斗罗相关的指令
