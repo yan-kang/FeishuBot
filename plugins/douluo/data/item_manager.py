@@ -7,12 +7,17 @@ from douluo.core.data_types import ItemType
 class ItemManager:
     """物品管理器类"""
     
-    def __init__(self, data_file: str = "data/items.json"):
+    def __init__(self, data_file: str = None):
         """初始化物品管理器
         
         Args:
-            data_file: 物品数据文件路径
+            data_file: 物品数据文件路径（默认使用插件目录下的 data/items.json）
         """
+        if data_file is None:
+            # 使用插件目录下的数据文件
+            plugin_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+            data_file = os.path.join(plugin_dir, "data", "items.json")
+        
         self.mDataFile = data_file
         self.mItems: Dict[int, Item] = {}
         self.mNextItemId = 1
