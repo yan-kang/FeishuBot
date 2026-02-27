@@ -38,7 +38,11 @@ FEISHU_APP_SECRET=***REMOVED***
 ### 3. 运行机器人
 
 ```bash
+# 方式一：直接运行
 python src/bot.py
+
+# 方式二：使用启动脚本
+python run.py
 ```
 
 ## 项目结构
