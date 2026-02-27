@@ -129,6 +129,10 @@ class FeishuBot:
             return
 
         try:
+            import json
+            # 正确构建 JSON 内容
+            content_json = json.dumps({"text": content}, ensure_ascii=False)
+            
             # 构建请求（参考官方 demo）
             request = lark.im.v1.CreateMessageRequest.builder() \
                 .receive_id_type("chat_id") \
@@ -136,7 +140,7 @@ class FeishuBot:
                     lark.im.v1.CreateMessageRequestBody.builder() \
                         .receive_id(chat_id) \
                         .msg_type("text") \
-                        .content(f'{{"text": "{content}"}}') \
+                        .content(content_json) \
                         .build()
                 ) \
                 .build()
