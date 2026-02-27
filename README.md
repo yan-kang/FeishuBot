@@ -7,7 +7,7 @@
 - 🚀 **WebSocket 长连接** - 无需配置回调地址
 - 🔌 **插件化架构** - 轻松扩展特殊指令处理
 - 📦 **轻量级** - 简洁的核心功能
-- 🔒 **安全鉴权** - 支持 token 管理和签名验证
+- 🔒 **安全鉴权** - 使用飞书官方 SDK 自动管理 token
 
 ## 快速开始
 
@@ -19,6 +19,33 @@ python -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 ```
+
+### 2. 配置应用
+
+复制 `.env.example` 为 `.env` 并填写配置：
+
+```bash
+cp .env.example .env
+```
+
+编辑 `.env` 文件：
+
+```
+FEISHU_APP_ID=***REMOVED***
+FEISHU_APP_SECRET=***REMOVED***
+```
+
+### 3. 运行机器人
+
+```bash
+# 方式一：直接运行
+python src/bot.py
+
+# 方式二：使用启动脚本
+python run.py
+```
+
+**注意**：首次运行前，需要在飞书开发平台启用 WebSocket 订阅。
 
 ### 2. 配置应用
 

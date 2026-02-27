@@ -1,14 +1,13 @@
-"""FeishuBot 主程序 - WebSocket 长连接"""
+"""FeishuBot 主程序 - 使用飞书官方 SDK"""
 
 import asyncio
 import json
 import logging
-import websockets
-import httpx
-from typing import Optional, Dict
+from typing import Optional, Dict, Any
+
+import lark_oapi as feishu
 
 from .config import Config
-from .auth import AuthManager
 from .handler import MessageHandler
 
 # 配置日志
@@ -23,9 +22,9 @@ class FeishuBot:
     """飞书机器人主类"""
 
     def __init__(self):
-        self.auth_manager = AuthManager()
         self.handler = MessageHandler(self)
-        self.websocket: Optional[websockets.WebSocketClientProtocol] = None
+        self.client: Optional[feishu.Client] = None
+        self.ws_client: Optional[feishu.WSClient] = None
         self._running = False
 
     async def start(self):
@@ -36,95 +35,81 @@ class FeishuBot:
         Config.validate()
         logger.info("配置验证通过")
 
-        # 获取 token
-        await self.auth_manager.get_tenant_access_token()
-        logger.info("鉴权完成")
+        # 创建飞书客户端
+        self.client = feishu.Client(
+            app_id=Config.APP_ID,
+            app_secret=Config.APP_SECRET,
+            log_level=Config.LOG_LEVEL.lower()
+        )
+        logger.info("飞书客户端创建成功")
 
-        # 连接 WebSocket
-        await self._connect_websocket()
+        # 创建 WebSocket 客户端
+        self.ws_client = feishu.WSClient(
+            app_id=Config.APP_ID,
+            app_secret=Config.APP_SECRET,
+            log_level=feishu.LoggerLevel.INFO
+        )
+        logger.info("WebSocket 客户端创建成功")
 
-    async def _connect_websocket(self):
-        """建立 WebSocket 连接"""
-        # 飞书 WebSocket 地址（需要根据飞书文档确认）
-        # 注意：飞书实际可能使用不同的 WebSocket 协议
-        ws_url = "wss://open.feishu.cn/ws"  # 示例地址，需根据实际文档调整
+        # 注册事件处理器
+        self._register_event_handlers()
 
-        token = await self.auth_manager.get_tenant_access_token()
+        # 启动 WebSocket 连接
+        await self._start_websocket()
 
-        headers = {
-            "Authorization": f"Bearer {token}"
-        }
+    def _register_event_handlers(self):
+        """注册事件处理器"""
+        # 创建事件分发器
+        dispatcher = self.ws_client.event_dispatcher
 
-        try:
-            self.websocket = await websockets.connect(ws_url, extra_headers=headers)
-            logger.info(f"WebSocket 连接成功：{ws_url}")
-            self._running = True
-            await self._listen()
-        except Exception as e:
-            logger.error(f"WebSocket 连接失败：{e}")
-            raise
+        # 注册消息事件处理器
+        dispatcher.on_im_message_receive_v1(self._on_message_received)
 
-    async def _listen(self):
-        """监听 WebSocket 消息"""
-        logger.info("开始监听消息...")
+        logger.info("事件处理器注册完成")
 
-        while self._running:
-            try:
-                message = await self.websocket.recv()
-                event = json.loads(message)
-                
-                # 处理事件
-                await self._handle_event(event)
-
-            except websockets.exceptions.ConnectionClosed:
-                logger.warning("WebSocket 连接关闭，尝试重连...")
-                await self._reconnect()
-            except json.JSONDecodeError as e:
-                logger.error(f"JSON 解析失败：{e}")
-            except Exception as e:
-                logger.error(f"监听消息时出错：{e}")
-
-    async def _handle_event(self, event: Dict):
+    async def _on_message_received(self, data: feishu.event.im.MessageReceiveEvent):
         """
-        处理事件
+        处理接收到的消息事件
         
         Args:
-            event: 事件数据
+            data: 消息事件数据
         """
-        event_type = event.get("type", "unknown")
-        logger.debug(f"收到事件类型：{event_type}")
-
-        # 根据事件类型处理
-        if event_type == "message":
-            await self.handler.handle_message(event)
-        elif event_type == "ping":
-            # 响应心跳
-            await self._send_pong()
-        else:
-            logger.debug(f"未处理的事件类型：{event_type}")
-
-    async def _send_pong(self):
-        """响应心跳"""
-        if self.websocket:
-            await self.websocket.send(json.dumps({"type": "pong"}))
-            logger.debug("已发送心跳响应")
-
-    async def _reconnect(self):
-        """重连逻辑"""
-        if not self._running:
-            return
-
-        # 清除 token，重新获取
-        self.auth_manager.clear_tokens()
-
-        # 等待一段时间后重连
-        await asyncio.sleep(5)
+        logger.debug(f"收到消息事件：{data}")
 
         try:
-            await self._connect_websocket()
+            # 提取消息信息
+            event = data.event.message
+            sender = data.event.sender
+
+            message_info = {
+                "message_id": event.message_id,
+                "chat_id": event.chat_id,
+                "chat_type": event.chat_type,
+                "message_type": event.message_type,
+                "content": event.content,
+                "sender_id": sender.sender_id.user_id if sender.sender_id else "",
+                "sender_open_id": sender.sender_id.open_id if sender.sender_id else "",
+            }
+
+            logger.info(f"收到来自 {message_info['sender_open_id']} 的消息")
+
+            # 处理消息
+            await self.handler.handle_message(message_info)
+
         except Exception as e:
-            logger.error(f"重连失败：{e}")
-            # 可以继续尝试重连或退出
+            logger.error(f"处理消息事件失败：{e}")
+
+    async def _start_websocket(self):
+        """启动 WebSocket 连接"""
+        logger.info("开始 WebSocket 连接...")
+        self._running = True
+
+        # WebSocket 客户端会自动重连
+        self.ws_client.start()
+
+        # 保持运行
+        while self._running:
+            await asyncio.sleep(1)
 
     async def send_text_message(self, chat_id: str, content: str):
         """
@@ -134,36 +119,45 @@ class FeishuBot:
             chat_id: 聊天 ID
             content: 消息内容
         """
-        token = await self.auth_manager.get_tenant_access_token()
+        if not self.client:
+            logger.error("客户端未初始化")
+            return
 
-        url = f"{Config.FEISHU_API_BASE}/im/v1/messages"
-        headers = {
-            "Authorization": f"Bearer {token}",
-            "Content-Type": "application/json"
-        }
+        try:
+            # 构建请求
+            request = feishu.im.v1.CreateMessageRequest.builder() \
+                .request_body(
+                    feishu.im.v1.CreateMessageRequestBody.builder() \
+                        .receive_id(chat_id) \
+                        .msg_type("text") \
+                        .content(json.dumps({"text": content})) \
+                        .build()
+                ) \
+                .query_param(
+                    feishu.im.v1.CreateMessageRequestQuery.builder() \
+                        .receive_id_type("chat_id") \
+                        .build()
+                ) \
+                .build()
 
-        payload = {
-            "receive_id": chat_id,
-            "msg_type": "text",
-            "content": json.dumps({"text": content})
-        }
+            # 发送消息
+            response = await self.client.im.v1.message.acreate(request)
 
-        async with httpx.AsyncClient() as client:
-            response = await client.post(url, headers=headers, json=payload)
-            result = response.json()
+            if response.code == 0:
+                logger.info(f"消息发送成功：{chat_id}")
+            else:
+                logger.error(f"消息发送失败：{response.code} - {response.msg}")
 
-        if result.get("code") != 0:
-            logger.error(f"发送消息失败：{result}")
-        else:
-            logger.info(f"消息发送成功：{chat_id}")
+        except Exception as e:
+            logger.error(f"发送消息异常：{e}")
 
     async def stop(self):
         """停止机器人"""
         logger.info("FeishuBot 停止中...")
         self._running = False
 
-        if self.websocket:
-            await self.websocket.close()
+        if self.ws_client:
+            self.ws_client.close()
             logger.info("WebSocket 连接已关闭")
 
 

@@ -12,88 +12,94 @@ class MessageHandler:
     def __init__(self, bot):
         self.bot = bot
 
-    async def handle_message(self, event: Dict[str, Any]):
+    async def handle_message(self, message_info: Dict[str, Any]):
         """
         处理接收到的消息
         
         Args:
-            event: 飞书消息事件
+            message_info: 消息信息字典
         """
-        logger.debug(f"收到消息事件：{event}")
+        logger.debug(f"处理消息：{message_info}")
 
         # 解析消息内容
-        message = self._parse_message(event)
-        if not message:
-            logger.warning("无法解析消息")
+        content = self._parse_content(message_info)
+        if not content:
+            logger.warning("消息内容为空")
             return
 
-        logger.info(f"收到来自 {message.get('sender')} 的消息：{message.get('content')}")
+        sender = message_info.get("sender_open_id", "unknown")
+        logger.info(f"收到来自 {sender} 的消息：{content}")
 
         # 生成回复
-        reply = await self._generate_reply(message)
+        reply = await self._generate_reply(content, message_info)
         if reply:
             # 发送回复
-            await self._send_reply(message, reply)
+            chat_id = message_info.get("chat_id")
+            if chat_id:
+                await self.bot.send_text_message(chat_id, reply)
+                logger.info(f"已回复消息：{reply}")
 
-    def _parse_message(self, event: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    def _parse_content(self, message_info: Dict[str, Any]) -> Optional[str]:
         """
-        解析消息事件
+        解析消息内容
         
         Returns:
-            包含 sender、content、chat_id 等信息的字典
+            纯文本内容
         """
         try:
-            # 从 event 中提取消息信息
-            # 具体结构取决于飞书 WebSocket 消息格式
-            message_data = event.get("message", {})
-            
-            sender = message_data.get("sender_id", "unknown")
-            content = message_data.get("content", "")
-            chat_id = message_data.get("chat_id", "")
-            message_id = message_data.get("message_id", "")
+            content_str = message_info.get("content", "{}")
+            message_type = message_info.get("message_type", "text")
 
-            return {
-                "sender": sender,
-                "content": content,
-                "chat_id": chat_id,
-                "message_id": message_id
-            }
+            import json
+            content = json.loads(content_str)
+
+            if message_type == "text":
+                return content.get("text", "")
+            elif message_type == "post":
+                # 富文本消息，提取文本内容
+                return self._parse_post_content(content)
+            else:
+                logger.info(f"不支持的消息类型：{message_type}")
+                return None
+
         except Exception as e:
-            logger.error(f"解析消息失败：{e}")
+            logger.error(f"解析消息内容失败：{e}")
             return None
 
-    async def _generate_reply(self, message: Dict[str, Any]) -> Optional[str]:
+    def _parse_post_content(self, content: Dict) -> str:
+        """解析富文本消息内容"""
+        try:
+            text_parts = []
+            content_list = content.get("content", [])
+
+            for paragraph in content_list:
+                if isinstance(paragraph, list):
+                    for element in paragraph:
+                        if element.get("tag") == "text":
+                            text_parts.append(element.get("text", ""))
+
+            return "\n".join(text_parts)
+        except Exception as e:
+            logger.error(f"解析富文本失败：{e}")
+            return "[富文本消息]"
+
+    async def _generate_reply(self, content: str, message_info: Dict[str, Any]) -> Optional[str]:
         """
         生成回复内容
         
         Args:
-            message: 解析后的消息
+            content: 消息内容
+            message_info: 消息信息
             
         Returns:
             回复内容字符串
         """
-        content = message.get("content", "").strip()
+        content = content.strip()
 
         # TODO: 这里可以接入插件系统处理特殊指令
         # 目前只是简单回复
-        
+
         if content:
             return f"主公，亮已收到：{content}"
         else:
             return None
-
-    async def _send_reply(self, message: Dict[str, Any], reply: str):
-        """
-        发送回复
-        
-        Args:
-            message: 原消息
-            reply: 回复内容
-        """
-        chat_id = message.get("chat_id")
-        if not chat_id:
-            logger.error("无法获取 chat_id，无法回复")
-            return
-
-        await self.bot.send_text_message(chat_id, reply)
-        logger.info(f"已回复消息：{reply}")

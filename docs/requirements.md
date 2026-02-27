@@ -38,10 +38,10 @@ Feishu Server ←→ WebSocket ←→ FeishuBot
                    插件管理器 (预留)
 ```
 
-### 3.2 鉴权流程
-1. 使用 appid 和 secret 获取 tenant_access_token
-2. WebSocket 连接时携带 token
-3. 接收消息时验证签名
+### 3.2 技术栈
+- **语言**: Python 3.9+
+- **SDK**: lark-oapi (飞书官方 Python SDK)
+- **配置管理**: python-dotenv
 
 ### 3.3 消息处理流程
 ```
