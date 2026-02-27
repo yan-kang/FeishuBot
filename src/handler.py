@@ -12,6 +12,36 @@ class MessageHandler:
     def __init__(self, bot):
         self.bot = bot
 
+    def handle_message_sync(self, message_info: Dict[str, Any]):
+        """同步方式处理消息"""
+        import logging
+        logger = logging.getLogger(__name__)
+        logger.info(f"=== 开始处理消息 ===")
+        logger.info(f"消息信息：{message_info}")
+
+        # 解析消息内容
+        content = self._parse_content(message_info)
+        logger.info(f"解析后的内容：{content}")
+        
+        if not content:
+            logger.warning("消息内容为空")
+            return
+
+        sender = message_info.get("sender_open_id", "unknown")
+        logger.info(f"收到来自 {sender} 的消息：{content}")
+
+        # 生成回复
+        reply = self._generate_reply_sync(content, message_info)
+        logger.info(f"生成的回复：{reply}")
+        
+        if reply:
+            # 发送回复
+            chat_id = message_info.get("chat_id")
+            logger.info(f"准备发送到 chat_id: {chat_id}")
+            if chat_id:
+                self.bot.send_text_message(chat_id, reply)
+                logger.info(f"已回复消息：{reply}")
+
     async def handle_message(self, message_info: Dict[str, Any]):
         """
         处理接收到的消息
@@ -91,6 +121,18 @@ class MessageHandler:
             logger.error(f"解析富文本失败：{e}")
             return "[富文本消息]"
 
+    def _generate_reply_sync(self, content: str, message_info: Dict[str, Any]) -> Optional[str]:
+        """同步方式生成回复"""
+        content = content.strip()
+
+        # TODO: 这里可以接入插件系统处理特殊指令
+        # 目前只是简单回复
+
+        if content:
+            return f"主公，亮已收到：{content}"
+        else:
+            return None
+
     async def _generate_reply(self, content: str, message_info: Dict[str, Any]) -> Optional[str]:
         """
         生成回复内容
@@ -102,12 +144,4 @@ class MessageHandler:
         Returns:
             回复内容字符串
         """
-        content = content.strip()
-
-        # TODO: 这里可以接入插件系统处理特殊指令
-        # 目前只是简单回复
-
-        if content:
-            return f"主公，亮已收到：{content}"
-        else:
-            return None
+        return self._generate_reply_sync(content, message_info)

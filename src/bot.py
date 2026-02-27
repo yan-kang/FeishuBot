@@ -81,9 +81,8 @@ class FeishuBot:
                 logger.info(f"消息类型：{message_type}")
                 logger.info(f"聊天 ID: {chat_id}")
 
-                # 处理消息
-                import asyncio
-                asyncio.run(self.handler.handle_message({
+                # 处理消息（同步调用）
+                self.handler.handle_message_sync({
                     "message_id": data.event.message.message_id,
                     "chat_id": chat_id,
                     "chat_type": data.event.message.chat_type,
@@ -91,7 +90,7 @@ class FeishuBot:
                     "content": message_content,
                     "sender_id": sender_id,
                     "sender_open_id": sender_id,
-                }))
+                })
                 
         except Exception as e:
             logger.error(f"处理消息事件失败：{e}", exc_info=True)
@@ -109,18 +108,14 @@ class FeishuBot:
             return
 
         try:
-            # 构建请求
+            # 构建请求（参考官方 demo）
             request = lark.im.v1.CreateMessageRequest.builder() \
+                .receive_id_type("chat_id") \
                 .request_body(
                     lark.im.v1.CreateMessageRequestBody.builder() \
                         .receive_id(chat_id) \
                         .msg_type("text") \
                         .content(f'{{"text": "{content}"}}') \
-                        .build()
-                ) \
-                .query_param(
-                    lark.im.v1.CreateMessageRequestQuery.builder() \
-                        .receive_id_type("chat_id") \
                         .build()
                 ) \
                 .build()
