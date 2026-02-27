@@ -147,11 +147,9 @@ class MessageHandler:
         """同步方式生成回复"""
         content = content.strip()
 
-        # TODO: 这里可以接入插件系统处理特殊指令
-        # 目前只是简单回复
-
+        # 默认回复：未知指令
         if content:
-            return f"主公，亮已收到：{content}"
+            return "未知指令"
         else:
             return None
 
