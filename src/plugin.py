@@ -82,7 +82,7 @@ class PluginManager:
         for cmd in plugin.commands():
             cmd_lower = cmd.lower()
             self._command_map[cmd_lower] = plugin
-            logger.debug(f"  注册指令：{cmd}")
+            logger.info(f"  注册指令：{cmd_lower}")
 
     def unregister(self, plugin_name: str) -> bool:
         """
