@@ -24,12 +24,23 @@ class EchoPlugin(Plugin):
 
     def handle(self, command: str, args: List[str], context: Dict[str, Any]) -> Optional[str]:
         """回显消息"""
-        if not args:
-            return "💬 用法：/echo <消息内容>\n\n例如：/echo 你好世界"
+        if command == "/echo":
+            if not args:
+                return "💬 用法：/echo <消息内容>\n\n例如：/echo 你好世界"
+            
+            # 回显消息
+            message = " ".join(args)
+            return f"💬 主公说：{message}"
         
-        # 回显消息
-        message = " ".join(args)
-        return f"💬 主公说：{message}"
+        elif command == "/repeat":
+            if not args:
+                return "💬 用法：/repeat <消息内容>\n\n例如：/repeat 你好世界"
+            
+            # 回显消息
+            message = " ".join(args)
+            return f"🔁 重复：{message}"
+        
+        return None
 
 
 # 导出插件实例

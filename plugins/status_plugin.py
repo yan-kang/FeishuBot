@@ -34,10 +34,11 @@ class StatusPlugin(Plugin):
         minutes, seconds = divmod(remainder, 60)
         uptime_str = f"{hours}小时 {minutes}分钟 {seconds}秒"
         
-        if command == "ping":
+        if command == "/ping":
             return "🏓 Pong!"
         
-        return f"""🤖 **FeishuBot 状态**
+        elif command == "/status":
+            return f"""🤖 **FeishuBot 状态**
 
 ✅ 运行状态：正常
 ⏱️  运行时间：{uptime_str}
@@ -45,6 +46,8 @@ class StatusPlugin(Plugin):
 🔌 插件系统：已启用
 
 输入 /help 查看可用指令。"""
+        
+        return None
 
 
 # 导出插件实例

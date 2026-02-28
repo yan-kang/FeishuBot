@@ -38,7 +38,7 @@ class AdminPlugin(Plugin):
         if not plugin_manager:
             return "❌ 无法获取插件管理器"
 
-        if command == "reload":
+        if command == "/reload":
             if not args:
                 return "💡 用法：/reload <插件名称>\n\n例如：/reload douluo"
             
@@ -50,7 +50,7 @@ class AdminPlugin(Plugin):
             else:
                 return f"❌ 插件 **{plugin_name}** 重载失败，请检查日志"
 
-        elif command in ["plugins", "plugin"]:
+        elif command in ["/plugins", "/plugin"]:
             plugins = plugin_manager.list_plugins_info()
             
             lines = ["📦 **已加载插件**：\n"]
