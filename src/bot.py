@@ -103,7 +103,7 @@ class FeishuBot:
         
         self.ws_client.start()
 
-    def _on_message_received(self, data: lark.P2ImMessageReceiveV1) -> None:
+    def _on_message_received(self, data) -> None:
         """
         处理接收到的消息事件
         

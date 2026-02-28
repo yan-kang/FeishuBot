@@ -1,5 +1,5 @@
 from dataclasses import dataclass, field
-from typing import List, Dict, Optional, TYPE_CHECKING
+from typing import List, Dict, Optional, TYPE_CHECKING, Any
 from douluo.core.data_types import PlayerLevelTitle
 from douluo.utils.time_helper import TimeHelper
 
