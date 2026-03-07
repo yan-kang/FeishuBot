@@ -393,13 +393,19 @@ class Player:
     
     def UpdateTitle(self) -> None:
         """更新玩家称号
-        
+
         斗罗大陆设定：必须吸收魂环才能突破境界，称号根据魂环数量决定
         0 个魂环：魂士 (1-9 级)
         1 个魂环：魂师 (吸收第 1 魂环后)
         2 个魂环：大魂师 (吸收第 2 魂环后)
         3 个魂环：魂尊 (吸收第 3 魂环后)
-        以此类推...
+        4 个魂环：魂宗
+        5 个魂环：魂王
+        6 个魂环：魂帝
+        7 个魂环：魂圣
+        8 个魂环：魂斗罗
+        9 个魂环：封号斗罗
+        10 个魂环且100级：神
         """
         ring_count = len(self.mSoulRings)
         
@@ -421,10 +427,12 @@ class Player:
             self.mTitle = PlayerLevelTitle.SOUL_SAINT.value  # 魂圣
         elif ring_count == 8:
             self.mTitle = PlayerLevelTitle.SOUL_DOULUO.value  # 魂斗罗
-        elif ring_count >= 9:
+        elif ring_count == 9:
             self.mTitle = PlayerLevelTitle.TITLE_DOULUO.value  # 封号斗罗
+        elif ring_count >= 10 and self.mLevel >= 100:
+            self.mTitle = PlayerLevelTitle.GOD.value  # 神（10环100级成神）
         else:
-            self.mTitle = PlayerLevelTitle.GOD.value  # 神
+            self.mTitle = PlayerLevelTitle.TITLE_DOULUO.value  # 默认封号斗罗
     
     def GetStatus(self) -> Dict[str, any]:
         """获取玩家状态
@@ -569,5 +577,8 @@ class Player:
         pending_soul_ring_data = data.get("pending_soul_ring")
         if pending_soul_ring_data:
             player.mPendingSoulRing = SoulRing.FromDict(pending_soul_ring_data)
-        
+
+        # 重新计算称号（确保升级后称号正确）
+        player.UpdateTitle()
+
         return player
