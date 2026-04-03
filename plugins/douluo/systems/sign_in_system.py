@@ -6,6 +6,7 @@ from douluo.core.player import Player
 if TYPE_CHECKING:
     from douluo.core.item import Item
 
+
 class SignInSystem:
     """签到系统类"""
     
@@ -187,7 +188,7 @@ class SignInSystem:
         self.AddItemToInventory(new_item)
         print(f"获得物品：{item_name}×{count}")
     
-    def AddItemToInventory(self, item: Item) -> None:
+    def AddItemToInventory(self, item: "Item") -> None:
         """添加物品到背包
         
         Args:
